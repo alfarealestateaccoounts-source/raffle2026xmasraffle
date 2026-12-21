@@ -1,0 +1,2833 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎄 ALFARO REAL ESTATE — Christmas Raffle &amp; Prize</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Fredoka -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Fredoka', 'sans-serif'],
+          },
+          animation: {
+            'pulse-glow': 'pulseGlow 2.2s ease-in-out infinite',
+            'bounce-slow': 'bounce 2.2s infinite',
+            'float-trophy': 'floatTrophy 3s ease-in-out infinite',
+            'spin-slow': 'spin 18s linear infinite',
+            'orb-drift': 'orbDrift 14s ease-in-out infinite alternate',
+            'shimmer-sweep': 'shimmerSweep 3.5s ease-in-out infinite',
+            'laser-pulse': 'laserPulse 1.5s ease-in-out infinite',
+          },
+          keyframes: {
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 22px rgba(236, 72, 153, 0.55), 0 0 44px rgba(245, 158, 11, 0.35)' },
+              '50%': { boxShadow: '0 0 36px rgba(236, 72, 153, 0.9), 0 0 68px rgba(245, 158, 11, 0.65)' },
+            },
+            floatTrophy: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(-2deg)' },
+              '50%': { transform: 'translateY(-8px) rotate(2deg)' },
+            },
+            orbDrift: {
+              '0%': { transform: 'translate(0px, 0px) scale(1)' },
+              '100%': { transform: 'translate(40px, -30px) scale(1.12)' },
+            },
+            shimmerSweep: {
+              '0%': { transform: 'translateX(-120%) skewX(-20deg)' },
+              '55%, 100%': { transform: 'translateX(260%) skewX(-20deg)' },
+            },
+            laserPulse: {
+              '0%, 100%': { opacity: '0.85', boxShadow: '0 0 18px rgba(251, 191, 36, 0.65)' },
+              '50%': { opacity: '1', boxShadow: '0 0 32px rgba(251, 191, 36, 1)' },
+            }
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Deep Velvet / Obsidian Studio Backdrop */
+    body {
+      background-color: #06060b;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(168, 85, 247, 0.24) 0%, transparent 65%),
+        radial-gradient(circle at 12% 22%, rgba(245, 158, 11, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 78%, rgba(6, 182, 212, 0.16) 0%, transparent 45%),
+        linear-gradient(180deg, #07070e 0%, #0b0a16 55%, #050509 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Volumetric Studio Spotlight Beams behind Stage */
+    .spotlight-beam-left {
+      background: conic-gradient(from 145deg at 15% 0%, transparent 0deg, rgba(251, 191, 36, 0.08) 18deg, rgba(236, 72, 153, 0.05) 30deg, transparent 48deg);
+      filter: blur(18px);
+    }
+    .spotlight-beam-right {
+      background: conic-gradient(from 195deg at 85% 0%, transparent 0deg, rgba(6, 182, 212, 0.09) 18deg, rgba(168, 85, 247, 0.06) 30deg, transparent 48deg);
+      filter: blur(18px);
+    }
+
+    /* Luxury Obsidian Glass Panels */
+    .glass-panel {
+      background: linear-gradient(160deg, rgba(20, 21, 38, 0.86) 0%, rgba(11, 12, 24, 0.92) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    /* Gold Pedestal Card Shimmer */
+    .prize-pedestal {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.16) 0%, rgba(192, 38, 211, 0.14) 50%, rgba(6, 182, 212, 0.14) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.15), inset 0 1px 0 rgba(253, 224, 71, 0.35);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(9, 9, 15, 0.5);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(168, 85, 247, 0.4);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(236, 72, 153, 0.65);
+    }
+
+    /* Spring-Loaded Clapper Deflection */
+    #wheelPointer {
+      transform-origin: 50% 14px;
+      will-change: transform;
+    }
+
+    /* 3D Cylindrical Slot Drum Shading */
+    .slot-drum-cylinder {
+      background:
+        linear-gradient(180deg,
+          rgba(2, 4, 10, 0.95) 0%,
+          rgba(15, 23, 42, 0.25) 22%,
+          rgba(255, 255, 255, 0.04) 50%,
+          rgba(15, 23, 42, 0.25) 78%,
+          rgba(2, 4, 10, 0.95) 100%);
+      box-shadow:
+        inset 0 24px 36px rgba(0, 0, 0, 0.9),
+        inset 0 -24px 36px rgba(0, 0, 0, 0.9),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .chrome-rail {
+      background: linear-gradient(180deg, #94a3b8 0%, #f8fafc 25%, #64748b 50%, #e2e8f0 75%, #475569 100%);
+      box-shadow: 0 0 14px rgba(248, 250, 252, 0.3);
+    }
+
+    .slot-item-active {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.28), rgba(236, 72, 153, 0.32), rgba(6, 182, 212, 0.28));
+      border-color: rgba(253, 224, 71, 0.9);
+      box-shadow: 0 0 28px rgba(251, 191, 36, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transform: scale(1.03);
+    }
+
+    /* Sunburst Rays in Winner Modal */
+    .sunburst-rays {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(251, 191, 36, 0.16) 0deg 12deg,
+        transparent 12deg 24deg
+      );
+      mask-image: radial-gradient(circle, black 25%, transparent 72%);
+      -webkit-mask-image: radial-gradient(circle, black 25%, transparent 72%);
+    }
+  </style>
+<style>
+body{background:radial-gradient(ellipse at top,#14532d 0%,#0b2a1c 45%,#2a0a10 100%) fixed!important}
+header{background:#7f1d1dee!important;border-bottom:0!important}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:14px;background:radial-gradient(circle,#fde047 4px,transparent 5px) 0 0/72px 14px,radial-gradient(circle,#4ade80 4px,transparent 5px) 24px 0/72px 14px,radial-gradient(circle,#f87171 4px,transparent 5px) 48px 0/72px 14px;animation:twinkle 1.6s steps(2) infinite}
+@keyframes twinkle{50%{filter:brightness(.55)}}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:.6;background:radial-gradient(circle,#fff 2px,transparent 3px) 0 0/170px 190px,radial-gradient(circle,#fff 1.5px,transparent 2px) 60px 80px/110px 130px;animation:snow 24s linear infinite}
+@keyframes snow{to{background-position:170px 1140px,170px 860px}}
+@media(prefers-reduced-motion:reduce){#snow,header::after{animation:none}}
+</style>
+</head>
+<body class="antialiased selection:bg-fuchsia-500 selection:text-white flex flex-col relative">
+<div id="snow" aria-hidden="true"></div>
+
+  <!-- Ambient Floating Orbs & Volumetric Studio Spotlights -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-amber-500/10 blur-3xl animate-orb-drift"></div>
+    <div class="absolute top-1/3 -right-24 w-[28rem] h-[28rem] rounded-full bg-cyan-500/10 blur-3xl animate-orb-drift" style="animation-delay: -5s;"></div>
+    <div class="absolute -bottom-32 left-1/3 w-[30rem] h-[30rem] rounded-full bg-fuchsia-600/10 blur-3xl animate-orb-drift" style="animation-delay: -9s;"></div>
+    <div class="absolute inset-0 spotlight-beam-left"></div>
+    <div class="absolute inset-0 spotlight-beam-right"></div>
+  </div>
+
+  <!-- Optional Ambient Floating Gold/Cyan Particle Dust Canvas -->
+  <canvas id="ambientDustCanvas" class="fixed inset-0 pointer-events-none z-0"></canvas>
+
+  <!-- Full-Screen Confetti & Star Overlay Canvas -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navigation / Studio Host Bar -->
+  <header class="sticky top-0 z-30 border-b border-white/10 bg-[#07070f]/85 backdrop-blur-xl shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-fuchsia-600 to-cyan-500 p-[2px] shadow-lg shadow-amber-500/25">
+          <div class="w-full h-full rounded-[14px] bg-slate-950 flex items-center justify-center">
+            <!-- Custom Luxury Crown-Wheel Emblem SVG -->
+            <svg class="w-6 h-6" viewBox="0 0 28 28" fill="none">
+              <circle cx="14" cy="14" r="10.5" stroke="url(#logoRing)" stroke-width="2.4" />
+              <path d="M14 3.5V24.5M3.5 14H24.5M6.6 6.6L21.4 21.4M21.4 6.6L6.6 21.4" stroke="url(#logoSpoke)" stroke-width="1.5" stroke-linecap="round" />
+              <circle cx="14" cy="14" r="3.5" fill="#FBBF24" stroke="#09090F" stroke-width="1.5" />
+              <defs>
+                <linearGradient id="logoRing" x1="3" y1="3" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FDE047" />
+                  <stop offset="0.5" stop-color="#EC4899" />
+                  <stop offset="1" stop-color="#06B6D4" />
+                </linearGradient>
+                <linearGradient id="logoSpoke" x1="4" y1="4" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#F59E0B" />
+                  <stop offset="1" stop-color="#22D3EE" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="font-display font-bold text-xl sm:text-2xl tracking-tight bg-gradient-to-r from-amber-200 via-white to-cyan-200 bg-clip-text text-transparent">🎄 
+              ALFARO REAL ESTATE
+            </h1>
+            <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/35">
+              XMAS RAFFLE
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 hidden sm:block">Weighted Giveaway &amp; Luxury Prize Draw Show</p>
+        </div>
+      </div>
+
+      <!-- Host Action Controls -->
+      <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap">
+        <!-- Ambient Sparkles Toggle -->
+        <button
+          id="dustToggleBtn"
+          type="button"
+          title="Toggle floating studio dust particles"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-amber-400/30 bg-amber-500/10 text-amber-200 hover:bg-amber-500/20 transition"
+        >
+          <span>✨</span>
+          <span id="dustLabel" class="hidden md:inline">Sparkles On</span>
+        </button>
+
+        <!-- Host Stealth Mode Toggle -->
+        <button
+          id="stealthToggleBtn"
+          type="button"
+          title="Hide ticket weights & win percentages during live screen share"
+          class="flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 bg-slate-900/90 hover:bg-slate-800 text-slate-200 transition"
+        >
+          <span id="stealthIcon">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+          </span>
+          <span id="stealthLabel">Odds Visible</span>
+        </button>
+
+        <!-- Web Audio Sound Toggle -->
+        <button
+          id="soundToggleBtn"
+          type="button"
+          title="Toggle synthesized arcade sound effects"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 bg-slate-900/90 hover:bg-slate-800 text-slate-200 transition"
+        >
+          <span id="soundIcon">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+          </span>
+          <span id="soundLabel" class="hidden sm:inline">SFX On</span>
+        </button>
+
+        <!-- Reset Raffle Button -->
+        <button
+          id="resetAllBtn"
+          type="button"
+          title="Clear all participants and reset raffle"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 transition"
+        >
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+          <span class="hidden sm:inline">Reset</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace Grid -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- LEFT COLUMN: Client & Prize Management Panel (5 cols on lg) -->
+    <section class="lg:col-span-5 flex flex-col gap-5">
+
+      <!-- Sidebar Mode Tabs: Clients vs Prizes -->
+      <div class="glass-panel rounded-2xl p-1.5 shadow-xl grid grid-cols-2 gap-1.5">
+        <button
+          id="tabClientsBtn"
+          type="button"
+          class="py-2.5 px-3 rounded-xl font-display font-bold text-sm flex items-center justify-center gap-2 bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow transition"
+        >
+          <span>👥 Clients</span>
+          <span id="tabClientsCount" class="px-2 py-0.5 text-xs rounded-full bg-black/30 text-white">0</span>
+        </button>
+        <button
+          id="tabPrizesBtn"
+          type="button"
+          class="py-2.5 px-3 rounded-xl font-display font-bold text-sm flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-white/5 transition"
+        >
+          <span>🏆 Prizes</span>
+          <span id="tabPrizesCount" class="px-2 py-0.5 text-xs rounded-full bg-slate-800 text-amber-300">0</span>
+        </button>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- PANEL A: CLIENTS & WEIGHT MANAGEMENT                      -->
+      <!-- ========================================================= -->
+      <div id="clientsPanelGroup" class="flex flex-col gap-5">
+        <!-- Add Client Card -->
+        <div class="glass-panel rounded-2xl p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display font-bold text-lg text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-fuchsia-500 shadow-[0_0_8px_#ec4899]"></span>
+              Add Participant
+            </h2>
+            <div class="flex items-center gap-2">
+              <button
+                id="openBulkModalBtn"
+                type="button"
+                class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-indigo-500/20 text-indigo-300 hover:bg-indigo-500/30 border border-indigo-500/30 transition"
+              >
+                + Bulk Paste
+              </button>
+              <button
+                id="loadSampleBtn"
+                type="button"
+                class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 border border-white/10 transition"
+              >
+                Sample Clients
+              </button>
+            </div>
+          </div>
+
+          <form id="addClientForm" class="space-y-3.5">
+            <div>
+              <label for="clientNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                Client / Entrant Name
+              </label>
+              <input
+                id="clientNameInput"
+                type="text"
+                placeholder="e.g., Jordan Taylor or VIP Corp"
+                required
+                autocomplete="off"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/25 transition text-sm"
+              />
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1.5">
+                <label for="clientWeightInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400">
+                  Tickets / Win Weight Multiplier
+                </label>
+                <span class="text-xs text-amber-300 font-semibold">Higher = Larger Slice &amp; Odds</span>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <input
+                  id="clientWeightInput"
+                  type="number"
+                  min="1"
+                  max="10000"
+                  value="1"
+                  required
+                  class="w-24 px-3 py-2.5 rounded-xl bg-slate-950/90 border border-white/10 text-white font-bold text-center focus:outline-none focus:border-fuchsia-500 focus:ring-2 focus:ring-fuchsia-500/25 transition text-sm"
+                />
+                <!-- Quick Multiplier Pills -->
+                <div class="flex-1 grid grid-cols-4 gap-1.5">
+                  <button type="button" data-weight="1" class="quick-weight-btn py-2 rounded-xl text-xs font-bold bg-fuchsia-600/30 border border-fuchsia-500/50 text-fuchsia-200 hover:bg-fuchsia-600/40 transition">1x</button>
+                  <button type="button" data-weight="2" class="quick-weight-btn py-2 rounded-xl text-xs font-bold bg-slate-900 border border-white/10 text-slate-300 hover:bg-slate-800 transition">2x</button>
+                  <button type="button" data-weight="5" class="quick-weight-btn py-2 rounded-xl text-xs font-bold bg-slate-900 border border-white/10 text-slate-300 hover:bg-slate-800 transition">5x</button>
+                  <button type="button" data-weight="10" class="quick-weight-btn py-2 rounded-xl text-xs font-bold bg-slate-900 border border-white/10 text-slate-300 hover:bg-slate-800 transition">10x</button>
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3 px-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-fuchsia-600 via-purple-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 shadow-lg shadow-purple-600/30 active:scale-[0.99] transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Enter Client Into Raffle</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Active Roster & Live Probabilities -->
+        <div class="glass-panel rounded-2xl p-5 shadow-xl flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <div>
+              <h2 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee]"></span>
+                Active Roster
+                <span id="participantCountBadge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-slate-800 text-cyan-300 border border-white/10">0</span>
+              </h2>
+            </div>
+            <div id="totalTicketsBadge" class="text-xs font-semibold text-slate-400 bg-slate-900/90 px-2.5 py-1 rounded-lg border border-white/10">
+              Total Tickets: <span class="text-white font-bold">0</span>
+            </div>
+          </div>
+
+          <!-- Stealth Mode Banner Notice -->
+          <div id="stealthNoticeBanner" class="hidden mb-3 px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-200 text-xs flex items-center gap-2">
+            <svg class="w-4 h-4 shrink-0 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+            </svg>
+            <span><strong>Stealth Mode Active:</strong> Weights &amp; percentages hidden from screen, still active in draw math!</span>
+          </div>
+
+          <!-- Participant List Container -->
+          <div id="participantList" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- PANEL B: MANUAL PRIZE QUEUE & MANAGEMENT                  -->
+      <!-- ========================================================= -->
+      <div id="prizesPanelGroup" class="hidden flex-col gap-5">
+        <!-- Add Prize Card -->
+        <div class="glass-panel rounded-2xl p-5 shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <h2 class="font-display font-bold text-lg text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24]"></span>
+              Add Raffle Prize
+            </h2>
+            <div class="flex items-center gap-2">
+              <button
+                id="openBulkPrizeModalBtn"
+                type="button"
+                class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-amber-500/20 text-amber-300 hover:bg-amber-500/30 border border-amber-500/30 transition"
+              >
+                + Bulk Prizes
+              </button>
+              <button
+                id="loadSamplePrizesBtn"
+                type="button"
+                class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 border border-white/10 transition"
+              >
+                Sample Prizes
+              </button>
+            </div>
+          </div>
+
+          <form id="addPrizeForm" class="space-y-3.5">
+            <div>
+              <label for="prizeNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                Prize Title / Description
+              </label>
+              <input
+                id="prizeNameInput"
+                type="text"
+                placeholder="e.g., Grand Prize: MacBook Pro or $250 Visa Card"
+                required
+                autocomplete="off"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/25 transition text-sm"
+              />
+            </div>
+
+            <div class="grid grid-cols-12 gap-3">
+              <!-- Quantity / Stock -->
+              <div class="col-span-4">
+                <label for="prizeQtyInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                  Quantity
+                </label>
+                <input
+                  id="prizeQtyInput"
+                  type="number"
+                  min="1"
+                  max="500"
+                  value="1"
+                  required
+                  class="w-full px-3 py-2.5 rounded-xl bg-slate-950/90 border border-white/10 text-white font-bold text-center focus:outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-400/25 transition text-sm"
+                />
+              </div>
+
+              <!-- Prize Tier Selector -->
+              <div class="col-span-8">
+                <label for="prizeTierInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-1.5">
+                  Prize Tier Badge
+                </label>
+                <select
+                  id="prizeTierInput"
+                  class="w-full px-3 py-2.5 rounded-xl bg-slate-950/90 border border-white/10 text-white font-semibold focus:outline-none focus:border-amber-400 transition text-sm cursor-pointer"
+                >
+                  <option value="grand">👑 Grand Prize (Gold Trophy)</option>
+                  <option value="major">💎 Major Prize (Diamond Gem)</option>
+                  <option value="standard" selected>🎁 Standard Prize (Gift Box)</option>
+                </select>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3 px-4 rounded-xl font-bold text-sm text-slate-950 bg-gradient-to-r from-amber-300 via-yellow-400 to-orange-400 hover:from-amber-200 hover:to-orange-300 shadow-lg shadow-amber-500/25 active:scale-[0.99] transition flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              <span>Add Prize to Queue</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Prize Queue List -->
+        <div class="glass-panel rounded-2xl p-5 shadow-xl flex flex-col">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="font-display font-bold text-lg text-white flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
+              Prize Lineup
+              <span id="prizeQueueCountBadge" class="px-2 py-0.5 text-xs font-bold rounded-full bg-slate-800 text-amber-300 border border-white/10">0</span>
+            </h2>
+            <span class="text-[11px] text-slate-400">Click "Set Active" to draw next</span>
+          </div>
+
+          <div id="prizeListContainer" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Winner History Log -->
+      <div class="glass-panel rounded-2xl p-5 shadow-xl">
+        <div class="flex items-center justify-between mb-3 gap-2">
+          <h2 class="font-display font-bold text-base text-white flex items-center gap-2">
+            <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            Session Winner Log
+          </h2>
+          <div class="flex items-center gap-2">
+            <button id="copyHistoryBtn" type="button" class="text-xs font-semibold px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-white/10 transition">
+              Copy Log
+            </button>
+            <button id="clearHistoryBtn" type="button" class="text-xs text-slate-400 hover:text-slate-200 transition">
+              Clear
+            </button>
+          </div>
+        </div>
+        <div id="winnerHistoryList" class="space-y-2 max-h-44 overflow-y-auto pr-1 text-sm">
+          <p class="text-xs text-slate-500 italic py-2 text-center">No winners drawn yet in this session.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Interactive Raffle Stage (7 cols on lg) -->
+    <section class="lg:col-span-7 glass-panel rounded-3xl p-5 sm:p-7 shadow-2xl flex flex-col items-center justify-between relative overflow-hidden">
+
+      <!-- Decorative Top Ambient Stage Halo -->
+      <div class="absolute -top-28 left-1/2 -translate-x-1/2 w-[30rem] h-56 bg-gradient-to-b from-amber-500/20 via-fuchsia-600/20 to-transparent blur-3xl pointer-events-none"></div>
+
+      <!-- Stage Header & Mode Switcher -->
+      <div class="w-full flex flex-wrap items-center justify-between gap-3 mb-3 z-10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-amber-300 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            Live Draw Arena
+          </span>
+          <h2 id="stageStatusText" class="font-display font-bold text-xl sm:text-2xl text-white">
+            Ready to Spin!
+          </h2>
+        </div>
+
+        <!-- Draw Mode Switcher: Wheel vs Arcade Ticker -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-950/90 border border-white/15 shadow-inner">
+          <button
+            id="modeWheelBtn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow"
+          >
+            🎡 Prize Wheel
+          </button>
+          <button
+            id="modeSlotBtn"
+            type="button"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white"
+          >
+            🎰 Arcade Ticker
+          </button>
+        </div>
+      </div>
+
+      <!-- LUXURY ANIMATED PRIZE PEDESTAL BANNER -->
+      <div id="activePrizeBanner" class="prize-pedestal relative overflow-hidden w-full mb-3 z-10 rounded-2xl px-4 py-3.5 flex flex-wrap items-center justify-between gap-3">
+        <!-- Periodic Diagonal Shimmer Sweep -->
+        <div class="absolute inset-y-0 left-0 w-24 bg-gradient-to-r from-transparent via-white/15 to-transparent animate-shimmer-sweep pointer-events-none"></div>
+
+        <div class="flex items-center gap-3.5 min-w-0 relative z-10">
+          <!-- Custom Inline SVG Illustrated Trophy/Gem/Gift Pedestal Icon -->
+          <div id="activePrizeIcon" class="w-12 h-12 rounded-2xl bg-slate-950/80 border border-amber-400/50 flex items-center justify-center shrink-0 shadow-[0_0_20px_rgba(251,191,36,0.28)]">
+            <!-- Populated dynamically with crisp custom SVG artwork -->
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-300">Now Raffling For</span>
+              <span id="activePrizeQtyBadge" class="hidden px-2 py-0.5 text-[10px] font-bold rounded-full bg-amber-400/25 text-amber-100 border border-amber-300/40">
+                1 left
+              </span>
+            </div>
+            <div id="activePrizeTitle" class="font-display font-bold text-base sm:text-xl text-white truncate drop-shadow">
+              General Raffle Prize
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 relative z-10">
+          <select
+            id="activePrizeSelect"
+            title="Switch active prize"
+            class="max-w-[175px] px-2.5 py-1.5 rounded-xl bg-slate-950/90 border border-amber-400/30 text-xs font-semibold text-slate-100 focus:outline-none focus:border-amber-400 cursor-pointer"
+          >
+            <option value="">General Raffle</option>
+          </select>
+          <button
+            id="quickAddPrizeShortcutBtn"
+            type="button"
+            title="Manage Prizes"
+            class="px-3 py-1.5 rounded-xl bg-amber-400/25 hover:bg-amber-400/35 border border-amber-300/45 text-amber-100 text-xs font-bold transition shadow"
+          >
+            Edit Prizes
+          </button>
+        </div>
+      </div>
+
+      <!-- VISUAL STAGE 1: 3D-Styled Brushed Gold Marquee Prize Wheel -->
+      <div id="wheelStageContainer" class="relative w-full max-w-[475px] aspect-square my-2 flex items-center justify-center select-none">
+        <!-- Ambient Backlight Aura -->
+        <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-amber-500/25 via-fuchsia-500/25 to-cyan-500/25 blur-2xl pointer-events-none"></div>
+
+        <!-- Mechanical Spring-Loaded Gold & Ruby Clapper / Pointer -->
+        <div id="wheelPointer" class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 drop-shadow-[0_10px_14px_rgba(0,0,0,0.9)] pointer-events-none">
+          <svg class="w-12 h-16" viewBox="0 0 48 64" fill="none">
+            <!-- Metallic Gold Mounting Bracket -->
+            <circle cx="24" cy="14" r="11" fill="url(#goldBracket)" stroke="#78350F" stroke-width="1.5" />
+            <!-- Ruby Pointer Blade -->
+            <path d="M24 61L9 20C9 11.7157 15.7157 5 24 5C32.2843 5 39 11.7157 39 20L24 61Z" fill="url(#rubyBlade)" stroke="#FEF08A" stroke-width="2" />
+            <!-- Specular Highlight on Blade -->
+            <path d="M24 54L14 21C14 15.5 18.5 11 24 11V54Z" fill="white" fill-opacity="0.22" />
+            <!-- Center Rivet Cap -->
+            <circle cx="24" cy="15" r="5.5" fill="url(#goldRivet)" stroke="#451A03" stroke-width="1.2" />
+            <circle cx="22.5" cy="13.5" r="1.5" fill="#FEF9C3" />
+            <defs>
+              <linearGradient id="goldBracket" x1="13" y1="3" x2="35" y2="25" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FDE047" />
+                <stop offset="0.5" stop-color="#D97706" />
+                <stop offset="1" stop-color="#78350F" />
+              </linearGradient>
+              <linearGradient id="rubyBlade" x1="24" y1="5" x2="24" y2="61" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FB7185" />
+                <stop offset="0.45" stop-color="#E11D48" />
+                <stop offset="1" stop-color="#881337" />
+              </linearGradient>
+              <radialGradient id="goldRivet" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(22 13) scale(8)">
+                <stop stop-color="#FEF08A" />
+                <stop offset="0.6" stop-color="#F59E0B" />
+                <stop offset="1" stop-color="#92400E" />
+              </radialGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- High-Detail HTML5 Wheel Canvas -->
+        <canvas id="wheelCanvas" class="w-full h-full rounded-full cursor-pointer relative z-10"></canvas>
+
+        <!-- Brushed Gold & Obsidian Center Spin Hub Button -->
+        <button
+          id="centerSpinBtn"
+          type="button"
+          class="absolute w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gradient-to-b from-amber-200 via-amber-500 to-amber-800 p-[4px] shadow-[0_8px_28px_rgba(0,0,0,0.85),0_0_24px_rgba(251,191,36,0.65)] hover:scale-105 active:scale-95 transition z-20"
+        >
+          <span class="w-full h-full rounded-full bg-gradient-to-b from-slate-800 via-slate-950 to-black flex flex-col items-center justify-center border border-amber-300/40">
+            <span class="font-display font-extrabold tracking-wider text-sm sm:text-base bg-gradient-to-b from-amber-100 to-amber-400 bg-clip-text text-transparent">SPIN</span>
+            <span class="text-[9px] font-sans font-bold text-amber-300/80 uppercase tracking-widest">Go!</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- VISUAL STAGE 2: 3D Cylindrical Arcade Ticker / Slot-Drum -->
+      <div id="slotStageContainer" class="hidden w-full max-w-[500px] my-4">
+        <div class="relative rounded-3xl p-1.5 bg-gradient-to-b from-amber-300 via-amber-600 to-amber-900 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_40px_rgba(245,158,11,0.25)]">
+          <div class="relative rounded-[20px] bg-slate-950 overflow-hidden p-4 sm:p-5">
+            <!-- Left & Right Chrome Frame Rails -->
+            <div class="absolute inset-y-3 left-2 w-1.5 rounded-full chrome-rail z-20 pointer-events-none"></div>
+            <div class="absolute inset-y-3 right-2 w-1.5 rounded-full chrome-rail z-20 pointer-events-none"></div>
+
+            <!-- Glowing Laser Payline Indicator with Animated Chevrons -->
+            <div class="absolute inset-x-3 top-1/2 -translate-y-1/2 h-[4.4rem] rounded-2xl border-2 border-amber-300 bg-gradient-to-r from-amber-400/15 via-fuchsia-500/15 to-amber-400/15 animate-laser-pulse pointer-events-none z-20 flex items-center justify-between px-2">
+              <span class="text-amber-300 font-black text-xl drop-shadow-[0_0_8px_rgba(251,191,36,1)]">▶</span>
+              <span class="text-amber-300 font-black text-xl drop-shadow-[0_0_8px_rgba(251,191,36,1)]">◀</span>
+            </div>
+
+            <!-- 3D Cylindrical Drum Shading Overlay -->
+            <div class="absolute inset-0 slot-drum-cylinder pointer-events-none z-10"></div>
+
+            <!-- Rolling Reel Cards Viewport -->
+            <div id="slotReelViewport" class="h-72 px-3 flex flex-col justify-center gap-2.5 overflow-hidden relative">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Primary Launch Draw CTA & Spin Duration Control -->
+      <div class="w-full max-w-md mt-4 flex flex-col items-center gap-3 z-10">
+        <button
+          id="mainDrawBtn"
+          type="button"
+          class="w-full py-4 px-6 rounded-2xl font-display font-extrabold text-lg sm:text-xl tracking-wide text-white bg-gradient-to-r from-fuchsia-600 via-pink-600 to-amber-500 hover:from-fuchsia-500 hover:via-pink-500 hover:to-amber-400 border border-amber-200/30 animate-pulse-glow active:scale-[0.98] transition flex items-center justify-center gap-3 shadow-xl"
+        >
+          <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="mainDrawBtnText">LAUNCH RAFFLE DRAW</span>
+        </button>
+
+        <!-- Suspense Duration Selector -->
+        <div class="flex items-center gap-3 text-xs text-slate-400">
+          <span>Suspense Timer:</span>
+          <div class="inline-flex rounded-lg bg-slate-900/90 p-0.5 border border-white/10">
+            <button type="button" data-duration="3500" class="duration-btn px-2.5 py-1 rounded-md font-semibold text-slate-400 hover:text-white transition">Fast (3.5s)</button>
+            <button type="button" data-duration="6000" class="duration-btn px-2.5 py-1 rounded-md font-semibold bg-purple-600/40 text-purple-200 transition">Classic (6s)</button>
+            <button type="button" data-duration="9500" class="duration-btn px-2.5 py-1 rounded-md font-semibold text-slate-400 hover:text-white transition">Dramatic (9.5s)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL 1: Bulk Paste Clients -->
+  <div id="bulkModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 border border-white/15 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display font-bold text-xl text-white">Bulk Add Clients &amp; Tickets</h3>
+        <button id="closeBulkModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-300 mb-3 leading-relaxed">Paste one client per line. Lot numbers stay part of the name, and each line gets 1 ticket. To give more tickets, end the line with | and the number, like | 3.</p>
+      <textarea
+        id="bulkTextarea"
+        rows="7"
+        placeholder="JANE DOE- 12&#10;JOHN DOE- 14 | 2"
+        class="w-full p-3.5 rounded-xl bg-slate-950 border border-white/10 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-fuchsia-500 font-mono"
+      ></textarea>
+      <div class="flex items-center justify-end gap-2.5 mt-4">
+        <button id="cancelBulkBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/10 transition">
+          Cancel
+        </button>
+        <button id="confirmBulkBtn" type="button" class="px-5 py-2 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:from-fuchsia-500 hover:to-indigo-500 shadow-lg transition">
+          Import Participants
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 1B: Bulk Paste Prizes -->
+  <div id="bulkPrizeModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 border border-amber-400/25 shadow-2xl">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-display font-bold text-xl text-white">Bulk Add Raffle Prizes</h3>
+        <button id="closeBulkPrizeModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <p class="text-xs text-slate-300 mb-3 leading-relaxed">
+        Paste one prize per line. Optionally add a comma and quantity (defaults to <code class="text-amber-300">1</code>).
+      </p>
+      <textarea
+        id="bulkPrizeTextarea"
+        rows="6"
+        placeholder="Grand Prize: MacBook Pro M4, 1&#10;$250 Amazon Gift Card, 3&#10;VIP Swag Box, 5"
+        class="w-full p-3.5 rounded-xl bg-slate-950 border border-white/10 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-amber-400 font-mono"
+      ></textarea>
+      <div class="flex items-center justify-end gap-2.5 mt-4">
+        <button id="cancelBulkPrizeBtn" type="button" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/10 transition">
+          Cancel
+        </button>
+        <button id="confirmBulkPrizeBtn" type="button" class="px-5 py-2 rounded-xl text-sm font-bold text-slate-950 bg-gradient-to-r from-amber-400 to-orange-400 hover:from-amber-300 hover:to-orange-300 shadow-lg transition">
+          Import Prizes
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: Custom Confirm Reset Dialog -->
+  <div id="confirmResetModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="glass-panel rounded-3xl max-w-sm w-full p-6 border border-rose-500/30 shadow-2xl text-center">
+      <div class="w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="font-display font-bold text-lg text-white mb-1">Reset Entire Raffle?</h3>
+      <p class="text-xs text-slate-400 mb-5">This will clear all participants, prizes, weights, and session winner history.</p>
+      <div class="flex items-center justify-center gap-3">
+        <button id="cancelResetBtn" type="button" class="flex-1 py-2.5 rounded-xl text-sm font-semibold bg-slate-800 text-slate-200 hover:bg-slate-700 transition">
+          Cancel
+        </button>
+        <button id="confirmResetBtn" type="button" class="flex-1 py-2.5 rounded-xl text-sm font-bold bg-rose-600 text-white hover:bg-rose-500 transition">
+          Yes, Clear All
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Extravagant Winner Celebration Modal -->
+  <div id="winnerModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="relative glass-panel rounded-3xl max-w-md w-full p-7 border-2 border-amber-400/75 shadow-[0_0_90px_rgba(245,158,11,0.45)] text-center overflow-hidden">
+      <!-- Rotating Sunburst Rays -->
+      <div class="absolute -inset-24 sunburst-rays animate-spin-slow pointer-events-none"></div>
+      <!-- Radial Shine -->
+      <div class="absolute inset-0 bg-gradient-to-b from-amber-400/20 via-fuchsia-500/10 to-transparent pointer-events-none"></div>
+
+      <div class="relative z-10">
+        <!-- Floating 3D-Style Illustrated Gold Trophy SVG -->
+        <div class="w-20 h-20 mx-auto mb-2 animate-float-trophy drop-shadow-[0_10px_22px_rgba(251,191,36,0.65)]">
+          <svg viewBox="0 0 80 80" fill="none" class="w-full h-full">
+            <!-- Trophy Handles -->
+            <path d="M22 22H12C9.5 22 8 24 8 26.5C8 35 14 41 23 42" stroke="url(#trophyGold)" stroke-width="4.5" stroke-linecap="round" />
+            <path d="M58 22H68C70.5 22 72 24 72 26.5C72 35 66 41 57 42" stroke="url(#trophyGold)" stroke-width="4.5" stroke-linecap="round" />
+            <!-- Trophy Cup Body -->
+            <path d="M21 15H59V31C59 42.5 50.5 50 40 50C29.5 50 21 42.5 21 31V15Z" fill="url(#trophyGold)" stroke="#FEF08A" stroke-width="2" />
+            <!-- Specular Highlight on Cup -->
+            <path d="M26 18H33V31C33 38 35.5 43 38 46C30 45 26 39 26 31V18Z" fill="white" fill-opacity="0.32" />
+            <!-- Center Star Emblem on Cup -->
+            <path d="M40 23L42.3 27.7L47.5 28.5L43.7 32.1L44.6 37.3L40 34.8L35.4 37.3L36.3 32.1L32.5 28.5L37.7 27.7L40 23Z" fill="#78350F" />
+            <!-- Stem & Pedestal Base -->
+            <rect x="35" y="49" width="10" height="11" fill="url(#trophyGold)" />
+            <path d="M25 60H55L58 67H22L25 60Z" fill="url(#trophyBase)" stroke="#FDE047" stroke-width="1.5" />
+            <rect x="20" y="67" width="40" height="5" rx="2.5" fill="#451A03" />
+            <defs>
+              <linearGradient id="trophyGold" x1="20" y1="14" x2="60" y2="52" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FEF08A" />
+                <stop offset="0.45" stop-color="#F59E0B" />
+                <stop offset="1" stop-color="#B45309" />
+              </linearGradient>
+              <linearGradient id="trophyBase" x1="22" y1="60" x2="58" y2="67" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FDE047" />
+                <stop offset="1" stop-color="#D97706" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/50 text-amber-200 text-xs font-extrabold uppercase tracking-widest mb-3">
+          <span>✨</span> Official Raffle Champion <span>✨</span>
+        </div>
+
+        <h3 id="winnerNameDisplay" class="font-display font-black text-3xl sm:text-4xl text-white tracking-tight break-words mb-2 drop-shadow-[0_2px_16px_rgba(255,255,255,0.4)]">
+          Winner Name
+        </h3>
+
+        <!-- Awarded Prize Callout Box -->
+        <div id="winnerPrizeBox" class="my-4 px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-500/25 via-yellow-500/20 to-amber-500/25 border border-amber-300/50 shadow-inner">
+          <div class="text-[10px] uppercase tracking-widest font-extrabold text-amber-200 mb-0.5">Prize Awarded</div>
+          <div id="winnerPrizeDisplay" class="font-display font-bold text-lg sm:text-xl text-white break-words">
+            Grand Prize
+          </div>
+        </div>
+
+        <p id="winnerMetaDisplay" class="text-xs sm:text-sm text-fuchsia-200 font-semibold mb-5">
+          Won with 5 tickets (25.0% win chance)
+        </p>
+
+        <div class="flex flex-col gap-2.5">
+          <button
+            id="awardAndAdvanceBtn"
+            type="button"
+            class="w-full py-3 px-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 shadow-lg shadow-emerald-600/30 transition"
+          >
+            Award Prize, Remove Winner &amp; Next Draw
+          </button>
+          <div class="grid grid-cols-3 gap-2">
+            <button
+              id="awardKeepClientBtn"
+              type="button"
+              class="py-2.5 px-2.5 rounded-xl font-bold text-xs text-amber-200 bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 transition"
+            >
+              Award &amp; Keep
+            </button>
+            <button
+              id="copyWinnerCardBtn"
+              type="button"
+              class="py-2.5 px-2.5 rounded-xl font-bold text-xs text-cyan-200 bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-400/40 transition"
+            >
+              📋 Copy Card
+            </button>
+            <button
+              id="keepWinnerBtn"
+              type="button"
+              class="py-2.5 px-2.5 rounded-xl font-semibold text-xs text-slate-200 bg-slate-800 hover:bg-slate-700 border border-white/15 transition"
+            >
+              Close Only
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ALFARO REAL ESTATE — Raffle & Prize
+     * Complete single-file implementation featuring:
+     * - Brushed-Gold Marquee Canvas Wheel with 24 animated bulbs & specular lighting
+     * - Spring-loaded mechanical clapper physics with velocity deflection
+     * - 3D Cylindrical Arcade Ticker / Slot-Drum mode
+     * - Custom SVG Trophy/Crown/Gem tier graphics & ambient floating dust particles
+     * - Full weighted client roster, prize queue/inventory, stealth mode, SFX & localStorage
+     */
+
+    // =========================================================================
+    // 1. STATE & CONSTANTS
+    // =========================================================================
+    const STORAGE_KEY = 'neonspin_raffle_state_v2';
+
+    // Rich Jewel-Tone & Neon Slice Palette
+    const SLICE_PALETTE = [
+      { base: '#B91C1C', light: '#F87171', dark: '#7F1D1D' },
+      { base: '#15803D', light: '#4ADE80', dark: '#14532D' },
+      { base: '#B45309', light: '#FBBF24', dark: '#78350F' },
+      { base: '#0E7490', light: '#67E8F9', dark: '#164E63' },
+    ];
+
+    const SAMPLE_CLIENTS = [];
+
+    const SAMPLE_PRIZES = [];
+
+    // Custom Inline SVG Artwork for Each Prize Tier
+    const TIER_SVGS = {
+      grand: `
+        <svg viewBox="0 0 36 36" fill="none" class="w-7 h-7">
+          <path d="M10 11H6C4.9 11 4 11.9 4 13C4 16.8 6.8 19.5 10.5 20" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M26 11H30C31.1 11 32 11.9 32 13C32 16.8 29.2 19.5 25.5 20" stroke="#FBBF24" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M10 7H26V15C26 20 22.4 23.5 18 23.5C13.6 23.5 10 20 10 15V7Z" fill="url(#tGoldMini)" stroke="#FEF08A" stroke-width="1.2"/>
+          <rect x="16" y="23" width="4" height="5" fill="#F59E0B"/>
+          <path d="M11 28H25L26.5 31.5H9.5L11 28Z" fill="#FDE047"/>
+          <defs>
+            <linearGradient id="tGoldMini" x1="10" y1="7" x2="26" y2="24" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#FEF08A"/><stop offset="1" stop-color="#D97706"/>
+            </linearGradient>
+          </defs>
+        </svg>`,
+      major: `
+        <svg viewBox="0 0 36 36" fill="none" class="w-7 h-7">
+          <path d="M11 7H25L31 15L18 30L5 15L11 7Z" fill="url(#gemGrad)" stroke="#A5F3FC" stroke-width="1.4" stroke-linejoin="round"/>
+          <path d="M5 15H31M11 7L14 15L18 30M25 7L22 15L18 30" stroke="#CFFAFE" stroke-width="1.1" stroke-opacity="0.75"/>
+          <defs>
+            <linearGradient id="gemGrad" x1="6" y1="7" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#67E8F9"/><stop offset="0.5" stop-color="#06B6D4"/><stop offset="1" stop-color="#1D4ED8"/>
+            </linearGradient>
+          </defs>
+        </svg>`,
+      standard: `
+        <svg viewBox="0 0 36 36" fill="none" class="w-7 h-7">
+          <rect x="6" y="15" width="24" height="15" rx="2.5" fill="url(#giftBoxGrad)" stroke="#FBCFE8" stroke-width="1.2"/>
+          <rect x="4.5" y="11" width="27" height="4.5" rx="1.5" fill="#F472B6" stroke="#FCE7F3" stroke-width="1.1"/>
+          <rect x="16" y="11" width="4" height="19" fill="#FDE047"/>
+          <path d="M18 11C18 11 12 11 11 8C10 5.5 13.5 4.5 16 7.5L18 11ZM18 11C18 11 24 11 25 8C26 5.5 22.5 4.5 20 7.5L18 11Z" stroke="#FDE047" stroke-width="1.8" stroke-linecap="round"/>
+          <defs>
+            <linearGradient id="giftBoxGrad" x1="6" y1="15" x2="30" y2="30" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#EC4899"/><stop offset="1" stop-color="#7E22CE"/>
+            </linearGradient>
+          </defs>
+        </svg>`
+    };
+
+    const PRIZE_TIERS = {
+      grand: { label: 'Grand', badgeClass: 'bg-amber-400/20 text-amber-200 border-amber-400/45', svg: TIER_SVGS.grand },
+      major: { label: 'Major', badgeClass: 'bg-cyan-400/20 text-cyan-200 border-cyan-400/45', svg: TIER_SVGS.major },
+      standard: { label: 'Standard', badgeClass: 'bg-fuchsia-400/20 text-fuchsia-200 border-fuchsia-400/45', svg: TIER_SVGS.standard },
+    };
+
+    let state = {
+      participants: [],
+      prizes: [],
+      activePrizeId: null,
+      activeSidebarTab: 'clients',
+      history: [],
+      stealthMode: false,
+      soundEnabled: true,
+      dustEnabled: true,
+      drawMode: 'wheel', // 'wheel' | 'slot'
+      spinDuration: 6000,
+    };
+
+    // Runtime animation state
+    let isDrawing = false;
+    let currentWheelAngle = 0; // Radians
+    let lastTickSliceIndex = -1;
+    let activeWinner = null;
+    let activeDrawPrizeSnapshot = null;
+
+    // Clapper spring physics & marquee bulb animation state
+    let clapperAngle = 0; // Degrees
+    let clapperVelocity = 0;
+    let marqueePhase = 0;
+    let winStrobeUntil = 0;
+
+    // =========================================================================
+    // 2. WEB AUDIO API SYNTHESIZER (NO EXTERNAL SOUND URLS)
+    // =========================================================================
+    class ArcadeAudio {
+      constructor() {
+        this.ctx = null;
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playTick(pitchMultiplier = 1) {
+        if (!state.soundEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'triangle';
+        const baseFreq = Math.min(1150, Math.max(340, 560 * pitchMultiplier));
+        osc.frequency.setValueAtTime(baseFreq, now);
+        osc.frequency.exponentialRampToValueAtTime(145, now + 0.045);
+
+        gain.gain.setValueAtTime(0.22, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + 0.05);
+      }
+
+      playPop(freq = 540) {
+        if (!state.soundEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const now = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 1.35, now + 0.08);
+
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.09);
+      }
+
+      playFanfare() {
+        if (!state.soundEnabled) return;
+        this.init();
+        if (!this.ctx) return;
+
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        const now = this.ctx.currentTime;
+
+        notes.forEach((freq, idx) => {
+          const startTime = now + idx * 0.09;
+          const duration = idx === notes.length - 1 ? 0.8 : 0.25;
+
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, startTime);
+
+          const filter = this.ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(2500, startTime);
+
+          gain.gain.setValueAtTime(0.001, startTime);
+          gain.gain.linearRampToValueAtTime(0.18, startTime + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.02);
+        });
+      }
+    }
+
+    const sfx = new ArcadeAudio();
+
+    // =========================================================================
+    // 3. DOM REFERENCES
+    // =========================================================================
+    const el = {
+      tabClientsBtn: document.getElementById('tabClientsBtn'),
+      tabPrizesBtn: document.getElementById('tabPrizesBtn'),
+      tabClientsCount: document.getElementById('tabClientsCount'),
+      tabPrizesCount: document.getElementById('tabPrizesCount'),
+      clientsPanelGroup: document.getElementById('clientsPanelGroup'),
+      prizesPanelGroup: document.getElementById('prizesPanelGroup'),
+      addClientForm: document.getElementById('addClientForm'),
+      clientNameInput: document.getElementById('clientNameInput'),
+      clientWeightInput: document.getElementById('clientWeightInput'),
+      quickWeightBtns: document.querySelectorAll('.quick-weight-btn'),
+      participantList: document.getElementById('participantList'),
+      participantCountBadge: document.getElementById('participantCountBadge'),
+      totalTicketsBadge: document.getElementById('totalTicketsBadge'),
+      addPrizeForm: document.getElementById('addPrizeForm'),
+      prizeNameInput: document.getElementById('prizeNameInput'),
+      prizeQtyInput: document.getElementById('prizeQtyInput'),
+      prizeTierInput: document.getElementById('prizeTierInput'),
+      prizeQueueCountBadge: document.getElementById('prizeQueueCountBadge'),
+      prizeListContainer: document.getElementById('prizeListContainer'),
+      loadSamplePrizesBtn: document.getElementById('loadSamplePrizesBtn'),
+      openBulkPrizeModalBtn: document.getElementById('openBulkPrizeModalBtn'),
+      bulkPrizeModal: document.getElementById('bulkPrizeModal'),
+      closeBulkPrizeModalBtn: document.getElementById('closeBulkPrizeModalBtn'),
+      cancelBulkPrizeBtn: document.getElementById('cancelBulkPrizeBtn'),
+      confirmBulkPrizeBtn: document.getElementById('confirmBulkPrizeBtn'),
+      bulkPrizeTextarea: document.getElementById('bulkPrizeTextarea'),
+      activePrizeBanner: document.getElementById('activePrizeBanner'),
+      activePrizeIcon: document.getElementById('activePrizeIcon'),
+      activePrizeTitle: document.getElementById('activePrizeTitle'),
+      activePrizeQtyBadge: document.getElementById('activePrizeQtyBadge'),
+      activePrizeSelect: document.getElementById('activePrizeSelect'),
+      quickAddPrizeShortcutBtn: document.getElementById('quickAddPrizeShortcutBtn'),
+      dustToggleBtn: document.getElementById('dustToggleBtn'),
+      dustLabel: document.getElementById('dustLabel'),
+      stealthToggleBtn: document.getElementById('stealthToggleBtn'),
+      stealthIcon: document.getElementById('stealthIcon'),
+      stealthLabel: document.getElementById('stealthLabel'),
+      stealthNoticeBanner: document.getElementById('stealthNoticeBanner'),
+      soundToggleBtn: document.getElementById('soundToggleBtn'),
+      soundIcon: document.getElementById('soundIcon'),
+      soundLabel: document.getElementById('soundLabel'),
+      resetAllBtn: document.getElementById('resetAllBtn'),
+      loadSampleBtn: document.getElementById('loadSampleBtn'),
+      openBulkModalBtn: document.getElementById('openBulkModalBtn'),
+      bulkModal: document.getElementById('bulkModal'),
+      closeBulkModalBtn: document.getElementById('closeBulkModalBtn'),
+      cancelBulkBtn: document.getElementById('cancelBulkBtn'),
+      confirmBulkBtn: document.getElementById('confirmBulkBtn'),
+      bulkTextarea: document.getElementById('bulkTextarea'),
+      confirmResetModal: document.getElementById('confirmResetModal'),
+      cancelResetBtn: document.getElementById('cancelResetBtn'),
+      confirmResetBtn: document.getElementById('confirmResetBtn'),
+      wheelStageContainer: document.getElementById('wheelStageContainer'),
+      slotStageContainer: document.getElementById('slotStageContainer'),
+      slotReelViewport: document.getElementById('slotReelViewport'),
+      modeWheelBtn: document.getElementById('modeWheelBtn'),
+      modeSlotBtn: document.getElementById('modeSlotBtn'),
+      wheelCanvas: document.getElementById('wheelCanvas'),
+      wheelPointer: document.getElementById('wheelPointer'),
+      centerSpinBtn: document.getElementById('centerSpinBtn'),
+      mainDrawBtn: document.getElementById('mainDrawBtn'),
+      mainDrawBtnText: document.getElementById('mainDrawBtnText'),
+      stageStatusText: document.getElementById('stageStatusText'),
+      durationBtns: document.querySelectorAll('.duration-btn'),
+      winnerModal: document.getElementById('winnerModal'),
+      winnerNameDisplay: document.getElementById('winnerNameDisplay'),
+      winnerPrizeDisplay: document.getElementById('winnerPrizeDisplay'),
+      winnerMetaDisplay: document.getElementById('winnerMetaDisplay'),
+      awardAndAdvanceBtn: document.getElementById('awardAndAdvanceBtn'),
+      awardKeepClientBtn: document.getElementById('awardKeepClientBtn'),
+      copyWinnerCardBtn: document.getElementById('copyWinnerCardBtn'),
+      keepWinnerBtn: document.getElementById('keepWinnerBtn'),
+      winnerHistoryList: document.getElementById('winnerHistoryList'),
+      copyHistoryBtn: document.getElementById('copyHistoryBtn'),
+      clearHistoryBtn: document.getElementById('clearHistoryBtn'),
+      toastContainer: document.getElementById('toastContainer'),
+      confettiCanvas: document.getElementById('confettiCanvas'),
+      ambientDustCanvas: document.getElementById('ambientDustCanvas'),
+    };
+
+    // =========================================================================
+    // 4. PERSISTENCE & UTILITY FUNCTIONS
+    // =========================================================================
+    function getPaletteEntry(index) {
+      return SLICE_PALETTE[index % SLICE_PALETTE.length];
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Could not save raffle state to localStorage:', err);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            participants: Array.isArray(parsed.participants) ? parsed.participants : [],
+            prizes: Array.isArray(parsed.prizes) ? parsed.prizes : [],
+            activePrizeId: parsed.activePrizeId || null,
+            activeSidebarTab: parsed.activeSidebarTab === 'prizes' ? 'prizes' : 'clients',
+            history: Array.isArray(parsed.history) ? parsed.history : [],
+            stealthMode: Boolean(parsed.stealthMode),
+            soundEnabled: parsed.soundEnabled !== undefined ? Boolean(parsed.soundEnabled) : true,
+            dustEnabled: parsed.dustEnabled !== undefined ? Boolean(parsed.dustEnabled) : true,
+            drawMode: parsed.drawMode === 'slot' ? 'slot' : 'wheel',
+            spinDuration: Number(parsed.spinDuration) || 6000,
+          };
+          syncActivePrizeSelection();
+        } else {
+          state.participants = SAMPLE_CLIENTS.map((item, idx) => ({
+            id: generateId(),
+            name: item.name,
+            weight: item.weight,
+            color: getPaletteEntry(idx).base,
+            paletteIdx: idx % SLICE_PALETTE.length,
+          }));
+          state.prizes = SAMPLE_PRIZES.map((item) => ({
+            id: generateId(),
+            name: item.name,
+            qty: item.qty,
+            tier: item.tier,
+          }));
+          state.activePrizeId = state.prizes[0]?.id || null;
+          saveState();
+        }
+      } catch (err) {
+        console.warn('Error loading state:', err);
+      }
+    }
+
+    function generateId() {
+      return 'p_' + Math.random().toString(36).substring(2, 9) + Date.now().toString(36);
+    }
+
+    function getTotalWeight() {
+      return state.participants.reduce((sum, p) => sum + Math.max(1, Number(p.weight) || 1), 0);
+    }
+
+    function showToast(message, type = 'info') {
+      const toast = document.createElement('div');
+      const borderClass =
+        type === 'success'
+          ? 'border-emerald-500/50 bg-slate-900/95 text-emerald-200'
+          : type === 'error'
+          ? 'border-rose-500/50 bg-slate-900/95 text-rose-200'
+          : 'border-amber-400/50 bg-slate-900/95 text-slate-100';
+
+      toast.className = `px-4 py-2.5 rounded-xl border ${borderClass} shadow-xl text-xs font-semibold backdrop-blur-md transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.textContent = message;
+      el.toastContainer.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (err) {
+        showToast('Could not copy text.', 'error');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // =========================================================================
+    // 5. PARTICIPANT & WEIGHT MANAGEMENT
+    // =========================================================================
+    function addParticipant(name, weight = 1) {
+      const cleanName = name.trim();
+      if (!cleanName) return false;
+
+      const parsedWeight = Math.max(1, Math.min(10000, Math.floor(Number(weight) || 1)));
+      const paletteIdx = state.participants.length % SLICE_PALETTE.length;
+
+      state.participants.push({
+        id: generateId(),
+        name: cleanName,
+        weight: parsedWeight,
+        color: getPaletteEntry(paletteIdx).base,
+        paletteIdx,
+      });
+
+      saveState();
+      renderAll();
+      return true;
+    }
+
+    function updateParticipantWeight(id, deltaOrExact, isExact = false) {
+      if (isDrawing) return;
+      const target = state.participants.find((p) => p.id === id);
+      if (!target) return;
+
+      if (isExact) {
+        target.weight = Math.max(1, Math.min(10000, Math.floor(Number(deltaOrExact) || 1)));
+      } else {
+        target.weight = Math.max(1, Math.min(10000, target.weight + deltaOrExact));
+      }
+
+      sfx.playPop(deltaOrExact > 0 ? 640 : 420);
+      saveState();
+      renderAll();
+    }
+
+    function removeParticipant(id) {
+      if (isDrawing) return;
+      state.participants = state.participants.filter((p) => p.id !== id);
+      saveState();
+      renderAll();
+    }
+
+    // =========================================================================
+    // 5B. PRIZE QUEUE & INVENTORY MANAGEMENT
+    // =========================================================================
+    function syncActivePrizeSelection() {
+      const availablePrizes = state.prizes.filter((p) => p.qty > 0);
+      if (availablePrizes.length === 0) {
+        state.activePrizeId = null;
+        return;
+      }
+      const stillValid = availablePrizes.some((p) => p.id === state.activePrizeId);
+      if (!stillValid) {
+        state.activePrizeId = availablePrizes[0].id;
+      }
+    }
+
+    function getActivePrize() {
+      syncActivePrizeSelection();
+      if (!state.activePrizeId) return null;
+      return state.prizes.find((p) => p.id === state.activePrizeId && p.qty > 0) || null;
+    }
+
+    function addPrize(name, qty = 1, tier = 'standard') {
+      const cleanName = name.trim();
+      if (!cleanName) return false;
+
+      const parsedQty = Math.max(1, Math.min(500, Math.floor(Number(qty) || 1)));
+      const validTier = PRIZE_TIERS[tier] ? tier : 'standard';
+
+      const newPrize = {
+        id: generateId(),
+        name: cleanName,
+        qty: parsedQty,
+        tier: validTier,
+      };
+
+      state.prizes.push(newPrize);
+      if (!state.activePrizeId) {
+        state.activePrizeId = newPrize.id;
+      }
+
+      saveState();
+      renderAll();
+      return true;
+    }
+
+    function setActivePrize(id) {
+      if (isDrawing) return;
+      state.activePrizeId = id || null;
+      saveState();
+      renderAll();
+    }
+
+    function updatePrizeQty(id, delta) {
+      if (isDrawing) return;
+      const prize = state.prizes.find((p) => p.id === id);
+      if (!prize) return;
+      prize.qty = Math.max(0, Math.min(500, prize.qty + delta));
+      syncActivePrizeSelection();
+      sfx.playPop(delta > 0 ? 640 : 420);
+      saveState();
+      renderAll();
+    }
+
+    function movePrize(id, direction) {
+      if (isDrawing) return;
+      const idx = state.prizes.findIndex((p) => p.id === id);
+      if (idx === -1) return;
+      const targetIdx = idx + direction;
+      if (targetIdx < 0 || targetIdx >= state.prizes.length) return;
+
+      const temp = state.prizes[idx];
+      state.prizes[idx] = state.prizes[targetIdx];
+      state.prizes[targetIdx] = temp;
+
+      sfx.playPop(560);
+      saveState();
+      renderAll();
+    }
+
+    function removePrize(id) {
+      if (isDrawing) return;
+      state.prizes = state.prizes.filter((p) => p.id !== id);
+      syncActivePrizeSelection();
+      saveState();
+      renderAll();
+    }
+
+    function consumeAwardedPrize(prizeSnapshot) {
+      if (!prizeSnapshot) return;
+      const prize = state.prizes.find((p) => p.id === prizeSnapshot.id);
+      if (prize && prize.qty > 0) {
+        prize.qty -= 1;
+        syncActivePrizeSelection();
+        saveState();
+      }
+    }
+
+    function switchSidebarTab(tabName) {
+      state.activeSidebarTab = tabName === 'prizes' ? 'prizes' : 'clients';
+      saveState();
+      renderSidebarTabs();
+    }
+
+    // =========================================================================
+    // 6. RENDERING UI (Tabs, Roster, Prizes, Stage Banner, History)
+    // =========================================================================
+    function renderAll() {
+      renderSidebarTabs();
+      renderHeaderControls();
+      renderParticipantList();
+      renderPrizeList();
+      renderActivePrizeStageBanner();
+      renderWinnerHistory();
+      drawWheelCanvas();
+      renderSlotIdlePreview();
+    }
+
+    function renderSidebarTabs() {
+      const totalAvailablePrizes = state.prizes.reduce((sum, p) => sum + p.qty, 0);
+      el.tabClientsCount.textContent = state.participants.length;
+      el.tabPrizesCount.textContent = totalAvailablePrizes;
+
+      if (state.activeSidebarTab === 'clients') {
+        el.tabClientsBtn.className =
+          'py-2.5 px-3 rounded-xl font-display font-bold text-sm flex items-center justify-center gap-2 bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow transition';
+        el.tabPrizesBtn.className =
+          'py-2.5 px-3 rounded-xl font-display font-bold text-sm flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-white/5 transition';
+        el.clientsPanelGroup.classList.remove('hidden');
+        el.clientsPanelGroup.classList.add('flex');
+        el.prizesPanelGroup.classList.add('hidden');
+        el.prizesPanelGroup.classList.remove('flex');
+      } else {
+        el.tabPrizesBtn.className =
+          'py-2.5 px-3 rounded-xl font-display font-bold text-sm flex items-center justify-center gap-2 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow transition';
+        el.tabClientsBtn.className =
+          'py-2.5 px-3 rounded-xl font-display font-bold text-sm flex items-center justify-center gap-2 text-slate-300 hover:text-white hover:bg-white/5 transition';
+        el.prizesPanelGroup.classList.remove('hidden');
+        el.prizesPanelGroup.classList.add('flex');
+        el.clientsPanelGroup.classList.add('hidden');
+        el.clientsPanelGroup.classList.remove('flex');
+      }
+    }
+
+    function renderHeaderControls() {
+      // Ambient Dust Button
+      if (state.dustEnabled) {
+        el.dustToggleBtn.className =
+          'flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-amber-400/35 bg-amber-500/15 text-amber-200 hover:bg-amber-500/25 transition';
+        el.dustLabel.textContent = 'Sparkles On';
+      } else {
+        el.dustToggleBtn.className =
+          'flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 bg-slate-900/90 text-slate-400 hover:text-slate-200 transition';
+        el.dustLabel.textContent = 'Sparkles Off';
+      }
+
+      // Stealth Mode Button & Notice
+      if (state.stealthMode) {
+        el.stealthLabel.textContent = 'Stealth ON';
+        el.stealthToggleBtn.className =
+          'flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-amber-500/50 bg-amber-500/15 text-amber-200 transition';
+        el.stealthIcon.innerHTML = `
+          <svg class="w-4 h-4 text-amber-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+          </svg>`;
+        el.stealthNoticeBanner.classList.remove('hidden');
+      } else {
+        el.stealthLabel.textContent = 'Odds Visible';
+        el.stealthToggleBtn.className =
+          'flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-white/10 bg-slate-900/90 hover:bg-slate-800 text-slate-200 transition';
+        el.stealthIcon.innerHTML = `
+          <svg class="w-4 h-4 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>`;
+        el.stealthNoticeBanner.classList.add('hidden');
+      }
+
+      // Sound Toggle
+      if (state.soundEnabled) {
+        el.soundLabel.textContent = 'SFX On';
+        el.soundIcon.innerHTML = `
+          <svg class="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>`;
+      } else {
+        el.soundLabel.textContent = 'Muted';
+        el.soundIcon.innerHTML = `
+          <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+          </svg>`;
+      }
+
+      // Draw Mode Switcher
+      if (state.drawMode === 'wheel') {
+        el.modeWheelBtn.className =
+          'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white shadow';
+        el.modeSlotBtn.className =
+          'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white';
+        el.wheelStageContainer.classList.remove('hidden');
+        el.slotStageContainer.classList.add('hidden');
+      } else {
+        el.modeSlotBtn.className =
+          'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow';
+        el.modeWheelBtn.className =
+          'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition text-slate-400 hover:text-white';
+        el.slotStageContainer.classList.remove('hidden');
+        el.wheelStageContainer.classList.add('hidden');
+      }
+
+      // Duration Buttons
+      el.durationBtns.forEach((btn) => {
+        const dur = Number(btn.dataset.duration);
+        if (dur === state.spinDuration) {
+          btn.className =
+            'duration-btn px-2.5 py-1 rounded-md font-semibold bg-purple-600/40 text-purple-200 transition';
+        } else {
+          btn.className =
+            'duration-btn px-2.5 py-1 rounded-md font-semibold text-slate-400 hover:text-white transition';
+        }
+      });
+    }
+
+    function renderParticipantList() {
+      const totalTickets = getTotalWeight();
+      el.participantCountBadge.textContent = state.participants.length;
+      el.totalTicketsBadge.innerHTML = state.stealthMode
+        ? `Total Tickets: <span class="text-amber-300 font-bold">Hidden</span>`
+        : `Total Tickets: <span class="text-white font-bold">${totalTickets}</span>`;
+
+      if (state.participants.length === 0) {
+        el.participantList.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-2xl border border-dashed border-white/10 bg-slate-950/40">
+            <p class="text-sm font-semibold text-slate-300 mb-1">No contestants in the pool yet</p>
+            <p class="text-xs text-slate-500">Add a client above or click "Sample Clients" to test weighted odds.</p>
+          </div>
+        `;
+        return;
+      }
+
+      el.participantList.innerHTML = state.participants
+        .map((p) => {
+          const pct = totalTickets > 0 ? ((p.weight / totalTickets) * 100).toFixed(1) : '0.0';
+          const isBoosted = p.weight > 1;
+
+          return `
+            <div class="group flex items-center justify-between gap-2.5 p-2.5 rounded-xl bg-slate-950/80 border border-white/10 hover:border-white/25 transition">
+              <!-- Color Dot & Client Name -->
+              <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow-[0_0_8px_rgba(255,255,255,0.25)]" style="background-color: ${p.color};"></span>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5">
+                    <span class="font-semibold text-sm text-white truncate">${escapeHtml(p.name)}</span>
+                    ${
+                      !state.stealthMode && isBoosted
+                        ? `<span class="px-1.5 py-0.2 text-[10px] font-extrabold rounded bg-amber-400/20 text-amber-300 border border-amber-400/35 shrink-0">${p.weight}x VIP</span>`
+                        : ''
+                    }
+                  </div>
+                  ${
+                    !state.stealthMode
+                      ? `<div class="flex items-center gap-2 mt-1">
+                          <div class="w-20 h-1.5 rounded-full bg-slate-800 overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-300" style="width: ${Math.min(100, Number(pct))}%; background-color: ${p.color};"></div>
+                          </div>
+                          <span class="text-[11px] font-semibold text-slate-400">${pct}% chance</span>
+                        </div>`
+                      : `<span class="text-[11px] text-slate-500">Entered in raffle</span>`
+                  }
+                </div>
+              </div>
+
+              <!-- Weight Stepper & Remove Controls -->
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${
+                  !state.stealthMode
+                    ? `<div class="flex items-center bg-slate-900 rounded-lg border border-white/10 p-0.5">
+                        <button
+                          type="button"
+                          onclick="updateParticipantWeight('${p.id}', -1)"
+                          title="Decrease win tickets"
+                          class="w-6 h-6 rounded-md flex items-center justify-center text-slate-300 hover:bg-white/10 hover:text-white font-bold text-sm transition"
+                        >−</button>
+                        <span class="px-2 text-xs font-extrabold text-white min-w-[2rem] text-center" title="Ticket Weight">${p.weight}</span>
+                        <button
+                          type="button"
+                          onclick="updateParticipantWeight('${p.id}', 1)"
+                          title="Boost win chances"
+                          class="w-6 h-6 rounded-md flex items-center justify-center text-emerald-300 hover:bg-emerald-500/20 font-bold text-sm transition"
+                        >+</button>
+                      </div>`
+                    : ''
+                }
+                <button
+                  type="button"
+                  onclick="removeParticipant('${p.id}')"
+                  title="Remove client"
+                  class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-500 hover:text-rose-400 hover:bg-rose-500/15 transition"
+                >
+                  <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderPrizeList() {
+      const totalStock = state.prizes.reduce((sum, p) => sum + p.qty, 0);
+      el.prizeQueueCountBadge.textContent = `${totalStock} in stock`;
+
+      if (state.prizes.length === 0) {
+        el.prizeListContainer.innerHTML = `
+          <div class="text-center py-8 px-4 rounded-2xl border border-dashed border-white/10 bg-slate-950/40">
+            <p class="text-sm font-semibold text-slate-300 mb-1">No prizes added yet</p>
+            <p class="text-xs text-slate-500">Add prizes above or click "Sample Prizes" to populate the lineup.</p>
+          </div>
+        `;
+        return;
+      }
+
+      el.prizeListContainer.innerHTML = state.prizes
+        .map((prize, idx) => {
+          const tierMeta = PRIZE_TIERS[prize.tier] || PRIZE_TIERS.standard;
+          const isActive = prize.id === state.activePrizeId && prize.qty > 0;
+          const isDepleted = prize.qty <= 0;
+
+          return `
+            <div class="rounded-xl p-3 border transition ${
+              isActive
+                ? 'bg-amber-500/10 border-amber-400/60 shadow-[0_0_20px_rgba(251,191,36,0.16)]'
+                : isDepleted
+                ? 'bg-slate-950/40 border-white/5 opacity-55'
+                : 'bg-slate-950/80 border-white/10 hover:border-white/25'
+            }">
+              <div class="flex items-start justify-between gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-slate-900 border border-white/10 flex items-center justify-center shrink-0">
+                  ${tierMeta.svg}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-1.5 flex-wrap mb-1">
+                    <span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md border ${tierMeta.badgeClass}">
+                      ${tierMeta.label}
+                    </span>
+                    ${
+                      isActive
+                        ? `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">● Up Next</span>`
+                        : isDepleted
+                        ? `<span class="px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider rounded-md bg-slate-800 text-slate-400">Awarded</span>`
+                        : ''
+                    }
+                  </div>
+                  <div class="font-bold text-sm text-white break-words ${isDepleted ? 'line-through text-slate-400' : ''}">
+                    ${escapeHtml(prize.name)}
+                  </div>
+                </div>
+
+                <!-- Reorder & Delete -->
+                <div class="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    onclick="movePrize('${prize.id}', -1)"
+                    ${idx === 0 ? 'disabled' : ''}
+                    title="Move up"
+                    class="w-6 h-6 rounded-md bg-slate-900 hover:bg-slate-800 disabled:opacity-30 border border-white/10 text-slate-300 text-xs flex items-center justify-center transition"
+                  >↑</button>
+                  <button
+                    type="button"
+                    onclick="movePrize('${prize.id}', 1)"
+                    ${idx === state.prizes.length - 1 ? 'disabled' : ''}
+                    title="Move down"
+                    class="w-6 h-6 rounded-md bg-slate-900 hover:bg-slate-800 disabled:opacity-30 border border-white/10 text-slate-300 text-xs flex items-center justify-center transition"
+                  >↓</button>
+                  <button
+                    type="button"
+                    onclick="removePrize('${prize.id}')"
+                    title="Delete prize"
+                    class="w-6 h-6 rounded-md bg-slate-900 hover:bg-rose-500/25 border border-white/10 hover:border-rose-500/40 text-slate-400 hover:text-rose-300 text-xs flex items-center justify-center transition"
+                  >✕</button>
+                </div>
+              </div>
+
+              <!-- Bottom Row: Quantity Controls & Set Active Button -->
+              <div class="flex items-center justify-between mt-2.5 pt-2 border-t border-white/5">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] text-slate-400 mr-1">Stock:</span>
+                  <button
+                    type="button"
+                    onclick="updatePrizeQty('${prize.id}', -1)"
+                    class="w-6 h-6 rounded-md bg-slate-900 hover:bg-slate-800 border border-white/10 text-slate-300 font-bold text-xs flex items-center justify-center"
+                  >−</button>
+                  <span class="min-w-[1.8rem] text-center text-xs font-extrabold text-white">${prize.qty}</span>
+                  <button
+                    type="button"
+                    onclick="updatePrizeQty('${prize.id}', 1)"
+                    class="w-6 h-6 rounded-md bg-slate-900 hover:bg-slate-800 border border-white/10 text-slate-300 font-bold text-xs flex items-center justify-center"
+                  >+</button>
+                </div>
+
+                ${
+                  !isActive && !isDepleted
+                    ? `<button
+                        type="button"
+                        onclick="setActivePrize('${prize.id}')"
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-400/35 transition"
+                      >Set Active</button>`
+                    : isDepleted
+                    ? `<button
+                        type="button"
+                        onclick="updatePrizeQty('${prize.id}', 1)"
+                        class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+                      >Restock +1</button>`
+                    : `<span class="text-[11px] font-bold text-amber-300">Selected on Stage</span>`
+                }
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderActivePrizeStageBanner() {
+      const activePrize = getActivePrize();
+      const availablePrizes = state.prizes.filter((p) => p.qty > 0);
+
+      if (availablePrizes.length === 0) {
+        el.activePrizeSelect.innerHTML = `<option value="">General Raffle</option>`;
+        el.activePrizeIcon.innerHTML = TIER_SVGS.standard;
+        el.activePrizeTitle.textContent = 'General Raffle Draw';
+        el.activePrizeQtyBadge.classList.add('hidden');
+      } else {
+        el.activePrizeSelect.innerHTML = availablePrizes
+          .map(
+            (p) =>
+              `<option value="${p.id}" ${p.id === activePrize?.id ? 'selected' : ''}>${escapeHtml(p.name)} (${p.qty} left)</option>`
+          )
+          .join('');
+
+        if (activePrize) {
+          const tierMeta = PRIZE_TIERS[activePrize.tier] || PRIZE_TIERS.standard;
+          el.activePrizeIcon.innerHTML = tierMeta.svg;
+          el.activePrizeTitle.textContent = activePrize.name;
+          el.activePrizeQtyBadge.textContent = `${activePrize.qty} left`;
+          el.activePrizeQtyBadge.classList.remove('hidden');
+        }
+      }
+    }
+
+    function renderWinnerHistory() {
+      if (state.history.length === 0) {
+        el.winnerHistoryList.innerHTML = `<p class="text-xs text-slate-500 italic py-2 text-center">No winners drawn yet in this session.</p>`;
+        return;
+      }
+
+      el.winnerHistoryList.innerHTML = state.history
+        .map(
+          (item, index) => `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-950/75 border border-white/10">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-extrabold flex items-center justify-center shrink-0">
+                  #${state.history.length - index}
+                </span>
+                <div class="min-w-0">
+                  <div class="font-bold text-slate-100 truncate">${escapeHtml(item.name)}</div>
+                  <div class="text-[11px] text-amber-300/95 truncate">🏆 ${escapeHtml(item.prizeName || 'General Raffle')}</div>
+                </div>
+              </div>
+              <span class="text-[11px] text-slate-400 shrink-0 ml-2">${item.time}</span>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // 7. HIGH-DETAIL 3D-STYLED BRUSHED GOLD & MARQUEE PRIZE WHEEL RENDERER
+    // =========================================================================
+    function resizeWheelCanvas() {
+      const canvas = el.wheelCanvas;
+      const container = canvas.parentElement;
+      if (!container) return;
+
+      const size = Math.min(container.clientWidth, container.clientHeight);
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = size * dpr;
+      canvas.height = size * dpr;
+
+      const ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawWheelCanvas();
+    }
+
+    function getWheelSlices() {
+      const totalTickets = getTotalWeight();
+      let startAngle = 0;
+
+      return state.participants.map((p, idx) => {
+        const sliceArc = (p.weight / totalTickets) * Math.PI * 2;
+        const slice = {
+          participant: p,
+          palette: getPaletteEntry(p.paletteIdx !== undefined ? p.paletteIdx : idx),
+          startAngle,
+          endAngle: startAngle + sliceArc,
+          midAngle: startAngle + sliceArc / 2,
+        };
+        startAngle += sliceArc;
+        return slice;
+      });
+    }
+
+    function drawWheelCanvas() {
+      const canvas = el.wheelCanvas;
+      const ctx = canvas.getContext('2d');
+      const dpr = window.devicePixelRatio || 1;
+      const size = canvas.width / dpr;
+      if (size <= 0) return;
+
+      const cx = size / 2;
+      const cy = size / 2;
+      const outerBezelRadius = size / 2 - 4;
+      const bezelThickness = Math.max(18, size * 0.056);
+      const wheelRadius = outerBezelRadius - bezelThickness;
+
+      ctx.clearRect(0, 0, size, size);
+
+      // 1. OUTER BRUSHED-GOLD METALLIC BEZEL
+      ctx.save();
+      const goldBezelGrad = ctx.createLinearGradient(0, 0, size, size);
+      goldBezelGrad.addColorStop(0, '#FEF08A');
+      goldBezelGrad.addColorStop(0.22, '#F59E0B');
+      goldBezelGrad.addColorStop(0.48, '#78350F');
+      goldBezelGrad.addColorStop(0.74, '#FBBF24');
+      goldBezelGrad.addColorStop(1, '#92400E');
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, outerBezelRadius, 0, Math.PI * 2);
+      ctx.fillStyle = goldBezelGrad;
+      ctx.fill();
+
+      // Thin specular rim highlight on outer edge
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(254, 249, 195, 0.75)';
+      ctx.stroke();
+
+      // Recessed dark channel inside bezel
+      ctx.beginPath();
+      ctx.arc(cx, cy, wheelRadius + 3, 0, Math.PI * 2);
+      ctx.fillStyle = '#090912';
+      ctx.fill();
+      ctx.restore();
+
+      // 2. 24 PULSING MARQUEE BULB LIGHTS AROUND GOLD BEZEL
+      const bulbCount = 24;
+      const bulbRingRadius = outerBezelRadius - bezelThickness * 0.46;
+      const isWinStrobe = performance.now() < winStrobeUntil;
+
+      for (let b = 0; b < bulbCount; b++) {
+        const bAngle = (b / bulbCount) * Math.PI * 2 - Math.PI / 2;
+        const bx = cx + Math.cos(bAngle) * bulbRingRadius;
+        const by = cy + Math.sin(bAngle) * bulbRingRadius;
+
+        const isLit = isWinStrobe
+          ? (b + Math.floor(marqueePhase * 3)) % 2 === 0
+          : (b + Math.floor(marqueePhase)) % 2 === 0;
+
+        ctx.save();
+        // Bulb socket
+        ctx.beginPath();
+        ctx.arc(bx, by, Math.max(4.2, size * 0.012), 0, Math.PI * 2);
+        ctx.fillStyle = '#451A03';
+        ctx.fill();
+
+        // Glowing Bulb Glass
+        ctx.beginPath();
+        ctx.arc(bx, by, Math.max(3.1, size * 0.009), 0, Math.PI * 2);
+        if (isLit) {
+          ctx.fillStyle = b % 3 === 0 ? '#FEF08A' : b % 3 === 1 ? '#FFFFFF' : '#67E8F9';
+          ctx.shadowColor = b % 3 === 2 ? '#22D3EE' : '#FDE047';
+          ctx.shadowBlur = isDrawing || isWinStrobe ? 14 : 8;
+        } else {
+          ctx.fillStyle = '#78350F';
+        }
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // Empty state wheel
+      if (state.participants.length === 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, wheelRadius, 0, Math.PI * 2);
+        ctx.fillStyle = '#111827';
+        ctx.fill();
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = '700 16px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('Add Clients to Spin!', cx, cy - 52);
+        ctx.restore();
+        return;
+      }
+
+      const slices = getWheelSlices();
+
+      // 3. DRAW WEIGHTED SLICES WITH 3D RADIAL DEPTH
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(currentWheelAngle);
+
+      slices.forEach((slice) => {
+        const { participant, palette, startAngle, endAngle, midAngle } = slice;
+        const arcSize = endAngle - startAngle;
+
+        // Slice radial gradient (brighter toward rim, deeper near hub)
+        const sliceGrad = ctx.createRadialGradient(0, 0, wheelRadius * 0.14, 0, 0, wheelRadius);
+        sliceGrad.addColorStop(0, palette.dark);
+        sliceGrad.addColorStop(0.55, palette.base);
+        sliceGrad.addColorStop(1, palette.light);
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.arc(0, 0, wheelRadius, startAngle, endAngle);
+        ctx.closePath();
+        ctx.fillStyle = sliceGrad;
+        ctx.fill();
+
+        // Crisp Gold-Tinted Slice Divider Line
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = 'rgba(254, 243, 199, 0.45)';
+        ctx.stroke();
+
+        // Metallic Gold Divider Pin at Outer Rim of Each Slice
+        const pinX = Math.cos(startAngle) * (wheelRadius - 8);
+        const pinY = Math.sin(startAngle) * (wheelRadius - 8);
+        ctx.beginPath();
+        ctx.arc(pinX, pinY, 3.4, 0, Math.PI * 2);
+        ctx.fillStyle = '#FDE047';
+        ctx.fill();
+        ctx.lineWidth = 1;
+        ctx.strokeStyle = '#78350F';
+        ctx.stroke();
+
+        // Render Participant Label if slice is wide enough
+        if (arcSize > 0.085) {
+          ctx.save();
+          ctx.rotate(midAngle);
+
+          const textRadius = wheelRadius * 0.63;
+          ctx.translate(textRadius, 0);
+
+          const fontSize = Math.max(11, Math.min(16, Math.floor(size / 27)));
+          ctx.font = `800 ${fontSize}px Inter, sans-serif`;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+          ctx.shadowBlur = 5;
+
+          const maxChars = arcSize < 0.2 ? 9 : 16;
+          const displayName =
+            participant.name.length > maxChars
+              ? participant.name.slice(0, maxChars - 1) + '…'
+              : participant.name;
+
+          if (!state.stealthMode && participant.weight > 1 && arcSize > 0.16) {
+            ctx.fillText(displayName, 0, -7);
+            ctx.font = `800 ${Math.max(9, fontSize - 3)}px Inter, sans-serif`;
+            ctx.fillStyle = '#FEF08A';
+            ctx.fillText(`★ ${participant.weight}x`, 0, 8);
+          } else {
+            ctx.fillText(displayName, 0, 0);
+          }
+
+          ctx.restore();
+        }
+      });
+
+      ctx.restore();
+
+      // 4. STATIC STUDIO SPECULAR GLOSS & INNER RECESSED SHADOW OVERLAY
+      ctx.save();
+      // Inner rim vignette shadow
+      const innerShadow = ctx.createRadialGradient(cx, cy, wheelRadius * 0.72, cx, cy, wheelRadius);
+      innerShadow.addColorStop(0, 'rgba(0,0,0,0)');
+      innerShadow.addColorStop(1, 'rgba(0,0,0,0.42)');
+      ctx.beginPath();
+      ctx.arc(cx, cy, wheelRadius, 0, Math.PI * 2);
+      ctx.fillStyle = innerShadow;
+      ctx.fill();
+
+      // Top-left studio glass sheen reflection
+      const glossGrad = ctx.createLinearGradient(cx - wheelRadius, cy - wheelRadius, cx + wheelRadius * 0.4, cy + wheelRadius * 0.4);
+      glossGrad.addColorStop(0, 'rgba(255, 255, 255, 0.22)');
+      glossGrad.addColorStop(0.45, 'rgba(255, 255, 255, 0.04)');
+      glossGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+      ctx.beginPath();
+      ctx.arc(cx, cy, wheelRadius, 0, Math.PI * 2);
+      ctx.fillStyle = glossGrad;
+      ctx.fill();
+      ctx.restore();
+    }
+
+    // Continuous Ambient Loop for Marquee Bulbs & Spring-Loaded Clapper Physics
+    let lastFrameTime = performance.now();
+    function studioAnimationLoop(now) {
+      const dt = Math.min(0.05, (now - lastFrameTime) / 1000);
+      lastFrameTime = now;
+
+      // Advance marquee bulb chase speed (faster during spin or win strobe)
+      const chaseSpeed = isDrawing ? 14 : now < winStrobeUntil ? 18 : 2.6;
+      marqueePhase += chaseSpeed * dt;
+
+      // Spring-damper physics for the top gold/ruby clapper
+      const stiffness = 320;
+      const damping = 16;
+      const springForce = -stiffness * clapperAngle;
+      const dampingForce = -damping * clapperVelocity;
+      clapperVelocity += (springForce + dampingForce) * dt;
+      clapperAngle += clapperVelocity * dt;
+
+      if (Math.abs(clapperAngle) > 0.05 || Math.abs(clapperVelocity) > 0.05) {
+        el.wheelPointer.style.transform = `translateX(-50%) rotate(${clapperAngle.toFixed(2)}deg)`;
+      } else if (clapperAngle !== 0) {
+        clapperAngle = 0;
+        clapperVelocity = 0;
+        el.wheelPointer.style.transform = 'translateX(-50%) rotate(0deg)';
+      }
+
+      // Redraw wheel bulbs smoothly when visible and not mid-spin (spin loop handles its own redraw)
+      if (!isDrawing && state.drawMode === 'wheel') {
+        drawWheelCanvas();
+      }
+
+      requestAnimationFrame(studioAnimationLoop);
+    }
+
+    // =========================================================================
+    // 8. WEIGHTED SELECTION ALGORITHM & DRAW ANIMATIONS
+    // =========================================================================
+    function pickWeightedWinner() {
+      const totalTickets = getTotalWeight();
+      let threshold = Math.random() * totalTickets;
+
+      for (const p of state.participants) {
+        threshold -= p.weight;
+        if (threshold <= 0) {
+          return p;
+        }
+      }
+      return state.participants[state.participants.length - 1];
+    }
+
+    function startRaffleDraw() {
+      if (isDrawing) return;
+      if (state.participants.length === 0) {
+        showToast('Please add at least one client before drawing!', 'error');
+        el.clientNameInput.focus();
+        return;
+      }
+
+      isDrawing = true;
+      lastTickSliceIndex = -1;
+      el.mainDrawBtn.disabled = true;
+      el.mainDrawBtn.classList.add('opacity-70', 'cursor-not-allowed');
+      el.mainDrawBtnText.textContent = 'DRAWING WINNER...';
+      el.stageStatusText.textContent = 'Good luck everyone! 🍀';
+
+      const winner = pickWeightedWinner();
+
+      if (state.drawMode === 'wheel') {
+        animateWheelToWinner(winner);
+      } else {
+        animateSlotToWinner(winner);
+      }
+    }
+
+    function animateWheelToWinner(winner) {
+      const slices = getWheelSlices();
+      const targetSlice = slices.find((s) => s.participant.id === winner.id);
+      if (!targetSlice) return;
+
+      const sliceSpan = targetSlice.endAngle - targetSlice.startAngle;
+      const randomOffsetWithinSlice = targetSlice.startAngle + sliceSpan * (0.2 + Math.random() * 0.6);
+
+      const pointerAngle = -Math.PI / 2;
+      const desiredNormalizedAngle = (pointerAngle - randomOffsetWithinSlice) % (Math.PI * 2);
+
+      const currentNormalized = currentWheelAngle % (Math.PI * 2);
+      let deltaAngle = desiredNormalizedAngle - currentNormalized;
+      if (deltaAngle < 0) deltaAngle += Math.PI * 2;
+
+      const extraSpins = Math.max(6, Math.round(state.spinDuration / 750));
+      const totalRotation = deltaAngle + extraSpins * Math.PI * 2;
+
+      const startAngle = currentWheelAngle;
+      const startTime = performance.now();
+      const duration = state.spinDuration;
+
+      function step(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+
+        const easeOut = 1 - Math.pow(1 - progress, 4);
+        currentWheelAngle = startAngle + totalRotation * easeOut;
+
+        const normalizedPointerPos =
+          (((pointerAngle - currentWheelAngle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const currentSliceIdx = slices.findIndex(
+          (s) => normalizedPointerPos >= s.startAngle && normalizedPointerPos < s.endAngle
+        );
+
+        if (currentSliceIdx !== -1 && currentSliceIdx !== lastTickSliceIndex) {
+          lastTickSliceIndex = currentSliceIdx;
+          const speedFactor = 1 - progress * 0.45;
+          sfx.playTick(speedFactor);
+
+          // Kick mechanical spring-loaded clapper velocity
+          clapperAngle = -26 * (1 - progress * 0.35);
+          clapperVelocity = -180;
+        }
+
+        drawWheelCanvas();
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          finishDraw(winner);
+        }
+      }
+
+      requestAnimationFrame(step);
+    }
+
+    function renderSlotIdlePreview() {
+      if (state.participants.length === 0) {
+        el.slotReelViewport.innerHTML = `<p class="text-center text-sm text-slate-500">Add clients to spin the Arcade Ticker</p>`;
+        return;
+      }
+
+      const previewItems = [];
+      for (let i = 0; i < 5; i++) {
+        previewItems.push(state.participants[i % state.participants.length]);
+      }
+
+      el.slotReelViewport.innerHTML = previewItems
+        .map(
+          (p, idx) => `
+            <div class="px-4 py-3 rounded-2xl border transition-all flex items-center justify-between ${
+              idx === 2
+                ? 'slot-item-active'
+                : 'border-white/10 bg-slate-900/75 opacity-55 scale-95'
+            }">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow" style="background:${p.color}"></span>
+                <span class="font-display font-bold text-base sm:text-lg text-white truncate">${escapeHtml(p.name)}</span>
+              </div>
+              ${
+                !state.stealthMode
+                  ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-amber-400/20 text-amber-200 border border-amber-400/35 shrink-0">${p.weight}x VIP</span>`
+                  : ''
+              }
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    function animateSlotToWinner(winner) {
+      const totalSteps = Math.max(28, Math.round(state.spinDuration / 130));
+      const sequence = [];
+
+      for (let i = 0; i < totalSteps - 1; i++) {
+        sequence.push(pickWeightedWinner());
+      }
+      sequence.push(winner);
+
+      let currentStep = 0;
+      const startTime = performance.now();
+      const duration = state.spinDuration;
+
+      function tickReel(now) {
+        const elapsed = now - startTime;
+        const progress = Math.min(1, elapsed / duration);
+        const easeOut = 1 - Math.pow(1 - progress, 3.2);
+        const targetIndex = Math.min(totalSteps - 1, Math.floor(easeOut * totalSteps));
+
+        if (targetIndex !== currentStep || progress === 1) {
+          currentStep = targetIndex;
+          sfx.playTick(1 - progress * 0.4);
+
+          const rows = [];
+          for (let offset = -2; offset <= 2; offset++) {
+            const idx = (currentStep + offset + sequence.length) % sequence.length;
+            const p = sequence[idx];
+            const isCenter = offset === 0;
+            rows.push(`
+              <div class="px-4 py-3 rounded-2xl border transition-all duration-75 flex items-center justify-between ${
+                isCenter
+                  ? 'slot-item-active shadow-lg'
+                  : 'border-white/5 bg-slate-900/65 opacity-50 scale-95'
+              }">
+                <div class="flex items-center gap-3 min-w-0">
+                  <span class="w-3.5 h-3.5 rounded-full shrink-0 shadow" style="background:${p.color}"></span>
+                  <span class="font-display font-extrabold text-base sm:text-xl text-white truncate">${escapeHtml(p.name)}</span>
+                </div>
+                ${
+                  !state.stealthMode
+                    ? `<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-lg bg-amber-400/20 text-amber-200 border border-amber-400/35 shrink-0">${p.weight}x</span>`
+                    : ''
+                }
+              </div>
+            `);
+          }
+          el.slotReelViewport.innerHTML = rows.join('');
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(tickReel);
+        } else {
+          finishDraw(winner);
+        }
+      }
+
+      requestAnimationFrame(tickReel);
+    }
+
+    function finishDraw(winner) {
+      isDrawing = false;
+      activeWinner = winner;
+      winStrobeUntil = performance.now() + 4500;
+
+      const currentPrize = getActivePrize();
+      activeDrawPrizeSnapshot = currentPrize ? { ...currentPrize } : null;
+      const prizeTitleText = activeDrawPrizeSnapshot ? activeDrawPrizeSnapshot.name : 'General Raffle Draw';
+
+      el.mainDrawBtn.disabled = false;
+      el.mainDrawBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+      el.mainDrawBtnText.textContent = 'LAUNCH RAFFLE DRAW';
+      el.stageStatusText.textContent = `Winner: ${winner.name}! 🎉`;
+
+      const nowTime = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      state.history.unshift({
+        id: winner.id,
+        name: winner.name,
+        prizeName: prizeTitleText,
+        weight: winner.weight,
+        time: nowTime,
+      });
+      saveState();
+      renderWinnerHistory();
+
+      sfx.playFanfare();
+      launchConfetti();
+
+      const totalTickets = getTotalWeight();
+      const odds = totalTickets > 0 ? ((winner.weight / totalTickets) * 100).toFixed(1) : '100.0';
+      el.winnerNameDisplay.textContent = winner.name;
+      el.winnerPrizeDisplay.textContent = prizeTitleText;
+
+      if (state.stealthMode) {
+        el.winnerMetaDisplay.textContent = 'Congratulations on the big win!';
+      } else {
+        el.winnerMetaDisplay.textContent = `Won with ${winner.weight} ${
+          winner.weight === 1 ? 'ticket' : 'tickets'
+        } (${odds}% win probability)`;
+      }
+
+      el.winnerModal.classList.remove('hidden');
+      el.winnerModal.classList.add('flex');
+    }
+
+    // =========================================================================
+    // 9. MULTI-BURST METALLIC FOIL CONFETTI & STAR PARTICLES + AMBIENT DUST
+    // =========================================================================
+    function launchConfetti() {
+      const canvas = el.confettiCanvas;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#FDE047', '#F59E0B', '#EC4899', '#8B5CF6', '#22D3EE', '#34D399', '#FFFFFF'];
+
+      function spawnBurst(originX, originY, count, spreadVx) {
+        for (let i = 0; i < count; i++) {
+          particles.push({
+            x: originX + (Math.random() - 0.5) * 120,
+            y: originY,
+            vx: (Math.random() - 0.5) * spreadVx,
+            vy: (Math.random() - 0.9) * 19,
+            size: Math.random() * 8 + 5,
+            isStar: Math.random() > 0.72,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * 360,
+            rotationSpeed: (Math.random() - 0.5) * 14,
+            gravity: 0.34 + Math.random() * 0.14,
+            drag: 0.985,
+            alpha: 1,
+          });
+        }
+      }
+
+      // Center burst + staggered side cannons
+      spawnBurst(canvas.width * 0.5, canvas.height * 0.48, 130, 20);
+      setTimeout(() => spawnBurst(canvas.width * 0.25, canvas.height * 0.55, 65, 16), 220);
+      setTimeout(() => spawnBurst(canvas.width * 0.75, canvas.height * 0.55, 65, 16), 380);
+
+      function drawStarShape(ctx, r) {
+        ctx.beginPath();
+        for (let i = 0; i < 5; i++) {
+          ctx.lineTo(
+            Math.cos(((18 + i * 72) * Math.PI) / 180) * r,
+            -Math.sin(((18 + i * 72) * Math.PI) / 180) * r
+          );
+          ctx.lineTo(
+            Math.cos(((54 + i * 72) * Math.PI) / 180) * (r * 0.45),
+            -Math.sin(((54 + i * 72) * Math.PI) / 180) * (r * 0.45)
+          );
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      let running = false;
+      function animateConfetti() {
+        running = true;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let activeCount = 0;
+
+        particles.forEach((p) => {
+          if (p.alpha <= 0.02) return;
+          activeCount++;
+
+          p.vx *= p.drag;
+          p.vy = p.vy * p.drag + p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotationSpeed;
+
+          if (p.y > canvas.height * 0.84) {
+            p.alpha -= 0.024;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+
+          if (p.isStar) {
+            drawStarShape(ctx, p.size * 0.85);
+          } else {
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          }
+          ctx.restore();
+        });
+
+        if (activeCount > 0) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          running = false;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      if (!running) requestAnimationFrame(animateConfetti);
+    }
+
+    // Floating Studio Gold & Cyan Dust Layer
+    function initAmbientDust() {
+      const canvas = el.ambientDustCanvas;
+      const ctx = canvas.getContext('2d');
+      let motes = [];
+
+      function resizeDust() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      resizeDust();
+      window.addEventListener('resize', resizeDust);
+
+      for (let i = 0; i < 42; i++) {
+        motes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2 + 0.8,
+          vx: (Math.random() - 0.5) * 0.28,
+          vy: -Math.random() * 0.35 - 0.1,
+          gold: Math.random() > 0.35,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+
+      function tickDust(now) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (state.dustEnabled) {
+          motes.forEach((m) => {
+            m.x += m.vx;
+            m.y += m.vy;
+            if (m.y < -10) {
+              m.y = canvas.height + 10;
+              m.x = Math.random() * canvas.width;
+            }
+            if (m.x < -10) m.x = canvas.width + 10;
+            if (m.x > canvas.width + 10) m.x = -10;
+
+            const twinkle = 0.25 + 0.45 * Math.sin(now * 0.002 + m.phase);
+            ctx.beginPath();
+            ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+            ctx.fillStyle = m.gold
+              ? `rgba(253, 224, 71, ${twinkle.toFixed(2)})`
+              : `rgba(34, 211, 238, ${twinkle.toFixed(2)})`;
+            ctx.fill();
+          });
+        }
+        requestAnimationFrame(tickDust);
+      }
+
+      requestAnimationFrame(tickDust);
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS
+    // =========================================================================
+    function bindEvents() {
+      // Ambient Sparkles Toggle
+      el.dustToggleBtn.addEventListener('click', () => {
+        state.dustEnabled = !state.dustEnabled;
+        sfx.playPop(state.dustEnabled ? 660 : 440);
+        saveState();
+        renderHeaderControls();
+      });
+
+      // Sidebar Tabs (Clients vs Prizes)
+      el.tabClientsBtn.addEventListener('click', () => switchSidebarTab('clients'));
+      el.tabPrizesBtn.addEventListener('click', () => switchSidebarTab('prizes'));
+      el.quickAddPrizeShortcutBtn.addEventListener('click', () => switchSidebarTab('prizes'));
+
+      // Active Prize Dropdown on Stage
+      el.activePrizeSelect.addEventListener('change', (e) => {
+        setActivePrize(e.target.value);
+      });
+
+      // Add Single Prize Form
+      el.addPrizeForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = el.prizeNameInput.value;
+        const qty = el.prizeQtyInput.value;
+        const tier = el.prizeTierInput.value;
+        if (addPrize(name, qty, tier)) {
+          sfx.playPop(720);
+          el.prizeNameInput.value = '';
+          el.prizeQtyInput.value = '1';
+          el.prizeNameInput.focus();
+          showToast(`Added prize "${name.trim()}"!`, 'success');
+        }
+      });
+
+      // Load Sample Prizes
+      el.loadSamplePrizesBtn.addEventListener('click', () => {
+        if (isDrawing) return;
+        SAMPLE_PRIZES.forEach((item) => {
+          addPrize(item.name, item.qty, item.tier);
+        });
+        sfx.playPop(680);
+        showToast('Loaded sample prize lineup!', 'success');
+      });
+
+      // Bulk Paste Prizes Modal
+      el.openBulkPrizeModalBtn.addEventListener('click', () => {
+        el.bulkPrizeModal.classList.remove('hidden');
+        el.bulkPrizeModal.classList.add('flex');
+        el.bulkPrizeTextarea.focus();
+      });
+
+      const closeBulkPrizeModal = () => {
+        el.bulkPrizeModal.classList.add('hidden');
+        el.bulkPrizeModal.classList.remove('flex');
+      };
+
+      el.closeBulkPrizeModalBtn.addEventListener('click', closeBulkPrizeModal);
+      el.cancelBulkPrizeBtn.addEventListener('click', closeBulkPrizeModal);
+
+      el.confirmBulkPrizeBtn.addEventListener('click', () => {
+        const lines = el.bulkPrizeTextarea.value.split(/\r?\n/);
+        let addedCount = 0;
+
+        lines.forEach((line) => {
+          const trimmed = line.trim();
+          if (!trimmed) return;
+
+          const match = trimmed.match(/^(.+?)[,:\-|]\s*(\d+)\s*$/);
+          if (match) {
+            if (addPrize(match[1], Number(match[2]), 'standard')) addedCount++;
+          } else {
+            if (addPrize(trimmed, 1, 'standard')) addedCount++;
+          }
+        });
+
+        if (addedCount > 0) {
+          sfx.playPop(740);
+          el.bulkPrizeTextarea.value = '';
+          closeBulkPrizeModal();
+          showToast(`Imported ${addedCount} prizes!`, 'success');
+        } else {
+          showToast('No valid prize names found.', 'error');
+        }
+      });
+
+      // Add Single Client Form
+      el.addClientForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = el.clientNameInput.value;
+        const weight = el.clientWeightInput.value;
+        if (addParticipant(name, weight)) {
+          sfx.playPop(680);
+          el.clientNameInput.value = '';
+          el.clientWeightInput.value = '1';
+          updateQuickWeightHighlights(1);
+          el.clientNameInput.focus();
+          showToast(`Added "${name.trim()}" to the raffle!`, 'success');
+        }
+      });
+
+      // Quick Weight Multiplier Buttons
+      function updateQuickWeightHighlights(selectedWeight) {
+        el.quickWeightBtns.forEach((btn) => {
+          const w = Number(btn.dataset.weight);
+          if (w === Number(selectedWeight)) {
+            btn.className =
+              'quick-weight-btn py-2 rounded-xl text-xs font-bold bg-fuchsia-600/30 border border-fuchsia-500/50 text-fuchsia-200 hover:bg-fuchsia-600/40 transition';
+          } else {
+            btn.className =
+              'quick-weight-btn py-2 rounded-xl text-xs font-bold bg-slate-900 border border-white/10 text-slate-300 hover:bg-slate-800 transition';
+          }
+        });
+      }
+
+      el.quickWeightBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const w = Number(btn.dataset.weight);
+          el.clientWeightInput.value = w;
+          updateQuickWeightHighlights(w);
+          sfx.playPop(520);
+        });
+      });
+
+      el.clientWeightInput.addEventListener('input', () => {
+        updateQuickWeightHighlights(el.clientWeightInput.value);
+      });
+
+      // Load Sample Clients
+      el.loadSampleBtn.addEventListener('click', () => {
+        if (isDrawing) return;
+        SAMPLE_CLIENTS.forEach((item, idx) => {
+          const pIdx = (state.participants.length + idx) % SLICE_PALETTE.length;
+          state.participants.push({
+            id: generateId(),
+            name: item.name,
+            weight: item.weight,
+            color: getPaletteEntry(pIdx).base,
+            paletteIdx: pIdx,
+          });
+        });
+        sfx.playPop(620);
+        saveState();
+        renderAll();
+        showToast('Loaded 6 sample clients with weighted tickets!', 'success');
+      });
+
+      // Bulk Paste Clients Modal
+      el.openBulkModalBtn.addEventListener('click', () => {
+        el.bulkModal.classList.remove('hidden');
+        el.bulkModal.classList.add('flex');
+        el.bulkTextarea.focus();
+      });
+
+      const closeBulkModal = () => {
+        el.bulkModal.classList.add('hidden');
+        el.bulkModal.classList.remove('flex');
+      };
+
+      el.closeBulkModalBtn.addEventListener('click', closeBulkModal);
+      el.cancelBulkBtn.addEventListener('click', closeBulkModal);
+
+      el.confirmBulkBtn.addEventListener('click', () => {
+        const lines = el.bulkTextarea.value.split(/\r?\n/);
+        let addedCount = 0;
+        lines.forEach((line) => {
+          const match = line.trim().match(/^(.*?)(?:\s*\|\s*(\d+))?$/);
+          const name = match[1].trim();
+          if (!name) return;
+          const paletteIdx = state.participants.length % SLICE_PALETTE.length;
+          state.participants.push({ id: generateId(), name, weight: Math.max(1, Math.min(10000, Number(match[2]) || 1)), color: getPaletteEntry(paletteIdx).base, paletteIdx });
+          addedCount++;
+        });
+        saveState();
+        renderAll();
+
+        if (addedCount > 0) {
+          sfx.playPop(720);
+          el.bulkTextarea.value = '';
+          closeBulkModal();
+          showToast(`Imported ${addedCount} participants!`, 'success');
+        } else {
+          showToast('No valid names found to import.', 'error');
+        }
+      });
+
+      // Stealth Mode Toggle
+      el.stealthToggleBtn.addEventListener('click', () => {
+        state.stealthMode = !state.stealthMode;
+        sfx.playPop(state.stealthMode ? 440 : 620);
+        saveState();
+        renderAll();
+        showToast(
+          state.stealthMode
+            ? 'Stealth Mode ON: Ticket weights hidden from view.'
+            : 'Stealth Mode OFF: Weights & percentages visible.'
+        );
+      });
+
+      // Sound Toggle
+      el.soundToggleBtn.addEventListener('click', () => {
+        state.soundEnabled = !state.soundEnabled;
+        if (state.soundEnabled) sfx.playPop(660);
+        saveState();
+        renderHeaderControls();
+      });
+
+      // Reset All Modal Flow
+      el.resetAllBtn.addEventListener('click', () => {
+        if (isDrawing) return;
+        el.confirmResetModal.classList.remove('hidden');
+        el.confirmResetModal.classList.add('flex');
+      });
+
+      const closeResetModal = () => {
+        el.confirmResetModal.classList.add('hidden');
+        el.confirmResetModal.classList.remove('flex');
+      };
+
+      el.cancelResetBtn.addEventListener('click', closeResetModal);
+      el.confirmResetBtn.addEventListener('click', () => {
+        state.participants = [];
+        state.prizes = [];
+        state.activePrizeId = null;
+        state.history = [];
+        currentWheelAngle = 0;
+        saveState();
+        renderAll();
+        closeResetModal();
+        el.stageStatusText.textContent = 'Ready to Spin!';
+        showToast('Raffle, prizes, and history cleared.', 'info');
+      });
+
+      // Copy Winner History to Clipboard
+      el.copyHistoryBtn.addEventListener('click', () => {
+        if (state.history.length === 0) {
+          showToast('No winners to copy yet.', 'error');
+          return;
+        }
+        const summaryLines = state.history
+          .slice()
+          .reverse()
+          .map((item, i) => `${i + 1}. ${item.name} — Won: ${item.prizeName || 'General Raffle'} (${item.time})`)
+          .join('\n');
+
+        copyTextToClipboard(`🏆 NEONSPIN RAFFLE WINNERS 🏆\n${summaryLines}`, 'Winner log copied to clipboard!');
+      });
+
+      // Clear Winner History
+      el.clearHistoryBtn.addEventListener('click', () => {
+        state.history = [];
+        saveState();
+        renderWinnerHistory();
+      });
+
+      // Draw Mode Switcher (Wheel vs Arcade Ticker)
+      el.modeWheelBtn.addEventListener('click', () => {
+        if (isDrawing) return;
+        state.drawMode = 'wheel';
+        saveState();
+        renderHeaderControls();
+        resizeWheelCanvas();
+      });
+
+      el.modeSlotBtn.addEventListener('click', () => {
+        if (isDrawing) return;
+        state.drawMode = 'slot';
+        saveState();
+        renderHeaderControls();
+        renderSlotIdlePreview();
+      });
+
+      // Suspense Duration Selector
+      el.durationBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (isDrawing) return;
+          state.spinDuration = Number(btn.dataset.duration);
+          saveState();
+          renderHeaderControls();
+        });
+      });
+
+      // Launch Draw Triggers
+      el.mainDrawBtn.addEventListener('click', startRaffleDraw);
+      el.centerSpinBtn.addEventListener('click', startRaffleDraw);
+      el.wheelCanvas.addEventListener('click', startRaffleDraw);
+
+      // Winner Modal Actions
+      const closeWinnerModal = () => {
+        el.winnerModal.classList.add('hidden');
+        el.winnerModal.classList.remove('flex');
+      };
+
+      el.keepWinnerBtn.addEventListener('click', () => {
+        closeWinnerModal();
+      });
+
+      el.copyWinnerCardBtn.addEventListener('click', () => {
+        if (!activeWinner) return;
+        const prizeText = activeDrawPrizeSnapshot ? activeDrawPrizeSnapshot.name : 'General Raffle Draw';
+        const announcement = `🎉 OFFICIAL RAFFLE WINNER 🎉\n🏆 Winner: ${activeWinner.name}\n🎁 Prize: ${prizeText}\n✨ Drawn live on NeonSpin VIP Studio!`;
+        copyTextToClipboard(announcement, 'Winner announcement copied to clipboard!');
+      });
+
+      el.awardKeepClientBtn.addEventListener('click', () => {
+        if (activeDrawPrizeSnapshot) {
+          consumeAwardedPrize(activeDrawPrizeSnapshot);
+          showToast(`Awarded "${activeDrawPrizeSnapshot.name}" & advanced prize queue!`, 'success');
+          activeDrawPrizeSnapshot = null;
+        }
+        renderAll();
+        closeWinnerModal();
+      });
+
+      el.awardAndAdvanceBtn.addEventListener('click', () => {
+        const messages = [];
+        if (activeDrawPrizeSnapshot) {
+          consumeAwardedPrize(activeDrawPrizeSnapshot);
+          messages.push(`awarded "${activeDrawPrizeSnapshot.name}"`);
+          activeDrawPrizeSnapshot = null;
+        }
+        if (activeWinner) {
+          const removedName = activeWinner.name;
+          removeParticipant(activeWinner.id);
+          activeWinner = null;
+          messages.push(`removed "${removedName}"`);
+        }
+        renderAll();
+        closeWinnerModal();
+        if (messages.length > 0) {
+          showToast(`Done: ${messages.join(' & ')}!`, 'success');
+        }
+      });
+
+      // Responsive Canvas Resize
+      window.addEventListener('resize', resizeWheelCanvas);
+    }
+
+    // =========================================================================
+    // 11. INITIALIZATION ON WINDOW LOAD
+    // =========================================================================
+    window.onload = function () {
+      loadState();
+      bindEvents();
+      renderAll();
+      resizeWheelCanvas();
+      initAmbientDust();
+      requestAnimationFrame(studioAnimationLoop);
+    };
+  </script>
+</body>
+</html>
